@@ -19,10 +19,10 @@ V3 rsc[0] GND {VRSC0}
 .lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice tt
 .option temp=27
 .param VDD=1.8
-.param VCSC=0
-.param VRSC1=1.8
-.param VRSC0=1.8
-.param VC=0.9
+.param VCSC=1.8
+.param VRSC1=0
+.param VRSC0=0
+.param VC=1.1
 
 
 
@@ -33,13 +33,50 @@ V3 rsc[0] GND {VRSC0}
    save all
    ac dec 10 1k 1g
    let i_mag = mag(i(v_vc))
+   let i_phase = 180/pi*ph(i(v_vc))+180
    meas ac i_at_1k find i_mag at=1k
    print i_at_1k/6.283/1e3
    meas ac i_at_100meg find i_mag at=100meg
    print i_at_100meg/6.283/100e6
    write tb_efx_pll96_lpf.raw
+*  Sweep csc = 0,1; rsc = 00,01,11; vc = 0.25, 0.5, 0.75 x VDD.
+*  i_phase is the filter admittance phase; it dips where the impedance
+*  phase lead peaks. f_pk = frequency of that extremum, ph_min = i_phase there,
+*  C_1k = capacitance seen at 1 kHz.
+   echo csc rsc1 rsc0 vc f_pk ph_min C_1k
+   foreach csc 0 1
+      foreach rsc1 0 1
+         foreach rsc0 0 1
+            if $rsc1 <= $rsc0
+               foreach vc 0.45 0.9 1.35
+                  let vb = 1.8*$csc
+                  alter v38 dc = $&vb
+                  let vb = 1.8*$rsc1
+                  alter v1 dc = $&vb
+                  let vb = 1.8*$rsc0
+                  alter v3 dc = $&vb
+                  alter v_vc dc = $vc
+                  ac dec 100 1k 1g
+                  let i_phase = 180/pi*ph(i(v_vc))+180
+                  let dph = deriv(i_phase)
+                  meas ac f_pk when dph=0 rise=1
+                  meas ac ph_min min i_phase
+                  let i_mag = mag(i(v_vc))
+                  meas ac i_1k find i_mag at=1k
+                  let c_1k = i_1k/(2*pi*1e3)
+                  echo $csc $rsc1 $rsc0 $vc $&f_pk $&ph_min $&c_1k
+                  destroy
+               end
+            end
+         end
+      end
+   end
 .endc
 .end
+
+
+* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
+.include /home/ejf/Projects/sky130_efx_ip__pll96/dependencies/sky130_efx_ip__lvdig/spice/sky130_efx_lvdig_c.spice
 
 **** end user architecture code
 **.ends
@@ -55,21 +92,9 @@ V3 rsc[0] GND {VRSC0}
 *.ipin rsc[0]
 *.ipin rsc[1]
 *.opin vc2
-XR7[5] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR7[4] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR7[3] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR7[2] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR7[1] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR7[0] vdd vdd vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
 x2 vdd csc csc_bb csc_b gnd efx_pll96_dbuf
-XM1 net5 csc_bb vc2 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=1.08 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=10 m=10
-XR1 vc net4 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR2 net4 net2 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR3 net2 net1 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR4 net1 net3 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR5 net3 net6 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
-XR6 net6 vc2 vdd sky130_fd_pr__res_high_po_0p35 L=5.58 mult=1 m=1
+XM1 net6 csc_bb vc2 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=0.63 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=9 m=9
 x1[1] vdd rsc[1] rsc_bb[1] rsc_b[1] gnd efx_pll96_dbuf
 x1[0] vdd rsc[0] rsc_bb[0] rsc_b[0] gnd efx_pll96_dbuf
 **** begin user architecture code
@@ -78,44 +103,106 @@ x1[0] vdd rsc[0] rsc_bb[0] rsc_b[0] gnd efx_pll96_dbuf
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
-* noconn csc_b
-* noconn rsc_b[1:0]
-xc1b vdd net7 efx_pll96_lpf_unit
-xc1a vdd vc efx_pll96_lpf_unit
-xc2b[9] vdd net5 efx_pll96_lpf_unit
-xc2b[8] vdd net5 efx_pll96_lpf_unit
-xc2b[7] vdd net5 efx_pll96_lpf_unit
-xc2b[6] vdd net5 efx_pll96_lpf_unit
-xc2b[5] vdd net5 efx_pll96_lpf_unit
-xc2b[4] vdd net5 efx_pll96_lpf_unit
-xc2b[3] vdd net5 efx_pll96_lpf_unit
-xc2b[2] vdd net5 efx_pll96_lpf_unit
-xc2b[1] vdd net5 efx_pll96_lpf_unit
-xc2b[0] vdd net5 efx_pll96_lpf_unit
-xc2a[9] vdd vc2 efx_pll96_lpf_unit
-xc2a[8] vdd vc2 efx_pll96_lpf_unit
-xc2a[7] vdd vc2 efx_pll96_lpf_unit
-xc2a[6] vdd vc2 efx_pll96_lpf_unit
-xc2a[5] vdd vc2 efx_pll96_lpf_unit
-xc2a[4] vdd vc2 efx_pll96_lpf_unit
-xc2a[3] vdd vc2 efx_pll96_lpf_unit
-xc2a[2] vdd vc2 efx_pll96_lpf_unit
-xc2a[1] vdd vc2 efx_pll96_lpf_unit
-xc2a[0] vdd vc2 efx_pll96_lpf_unit
-XM3 vc2 csc_b net5 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.63 nf=1 ad=0.1827 as=0.1827 pd=1.84 ps=1.84 nrd=0.46031746031746
-+ nrs=0.46031746031746 sa=0 sb=0 sd=0 mult=10 m=10
-XM6 net7 csc_bb vc gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=1.08 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
+XM3 vc2 csc_b net6 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.08 nf=1 ad=0.3132 as=0.3132 pd=2.74 ps=2.74 nrd=0.268518518518518
++ nrs=0.268518518518518 sa=0 sb=0 sd=0 mult=9 m=9
+XM6 net7 csc_bb vc gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=0.63 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
 + pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XM7 vc csc_b net7 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.63 nf=1 ad=0.1827 as=0.1827 pd=1.84 ps=1.84 nrd=0.46031746031746
-+ nrs=0.46031746031746 sa=0 sb=0 sd=0 mult=1 m=1
-XM2 vc2 rsc_bb[1] net1 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=1.08 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=10 m=10
-XM8 net1 rsc_b[1] vc2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.63 nf=1 ad=0.1827 as=0.1827 pd=1.84 ps=1.84 nrd=0.46031746031746
-+ nrs=0.46031746031746 sa=0 sb=0 sd=0 mult=10 m=10
-XM4 vc2 rsc_bb[0] net3 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=1.08 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=10 m=10
-XM5 net3 rsc_b[0] vc2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.63 nf=1 ad=0.1827 as=0.1827 pd=1.84 ps=1.84 nrd=0.46031746031746
-+ nrs=0.46031746031746 sa=0 sb=0 sd=0 mult=10 m=10
+XM7 vc csc_b net7 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.08 nf=1 ad=0.3132 as=0.3132 pd=2.74 ps=2.74 nrd=0.268518518518518
++ nrs=0.268518518518518 sa=0 sb=0 sd=0 mult=1 m=1
+XM2 vc2 rsc_bb[1] net1 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=0.63 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=9 m=9
+XM8 net1 rsc_b[1] vc2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.08 nf=1 ad=0.3132 as=0.3132 pd=2.74 ps=2.74 nrd=0.268518518518518
++ nrs=0.268518518518518 sa=0 sb=0 sd=0 mult=9 m=9
+XM4 vc2 rsc_bb[0] net3 gnd sky130_fd_pr__nfet_01v8_lvt L=0.15 W=0.63 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=9 m=9
+XM5 net3 rsc_b[0] vc2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=1.08 nf=1 ad=0.3132 as=0.3132 pd=2.74 ps=2.74 nrd=0.268518518518518
++ nrs=0.268518518518518 sa=0 sb=0 sd=0 mult=9 m=9
+XC32A[8] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[7] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[6] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[5] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[4] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[3] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[2] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[1] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32A[0] vc2 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC42A[8] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[7] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[6] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[5] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[4] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[3] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[2] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[1] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42A[0] vc2 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XMPC2A[8] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[7] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[6] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[5] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[4] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[3] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[2] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[1] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2A[0] vdd vc2 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XC32B[8] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[7] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[6] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[5] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[4] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[3] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[2] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[1] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC32B[0] net6 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC42B[8] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[7] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[6] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[5] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[4] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[3] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[2] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[1] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XC42B[0] net6 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XMPC2B[8] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[7] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[6] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[5] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[4] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[3] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[2] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[1] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XMPC2B[0] vdd net6 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
++ nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XC31A vc vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC41A vc vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XMPC1A vdd vc vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76 nrd=0.0100694444444444
++ nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XC31B net7 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
+XC41B net7 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
+XMPC1B vdd net7 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76 nrd=0.0100694444444444
++ nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
+XR1 vc net4 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR2 net4 net2 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR3 net2 net1 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR4 net1 net3 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR5 net3 net5 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR6 net5 vc2 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
 .ends
 
 
@@ -136,25 +223,6 @@ XM5 net3 rsc_b[0] vc2 vdd sky130_fd_pr__pfet_01v8 L=0.15 W=0.63 nf=1 ad=0.1827 a
 **** end user architecture code
 x1 a y_b gnd gnd vdd vdd sky130_efx_lvdig__inv_1
 x2 y_b y gnd gnd vdd vdd sky130_efx_lvdig__inv_1
-.ends
-
-
-* expanding   symbol:  efx_pll96_lpf_unit.sym # of pins=2
-** sym_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_lpf_unit.sym
-** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_lpf_unit.sch
-.subckt efx_pll96_lpf_unit vdd vc
-*.ipin vc
-*.iopin vdd
-**** begin user architecture code
-
-* Copyright (c) Eric Fogleman 2026
-* SPDX-License-Identifier: Apache-2.0
-
-**** end user architecture code
-XCMIM3 vc vdd sky130_fd_pr__cap_mim_m3_1 W=12.96 L=14.40 MF=1 m=1
-XCMIM4 vc vdd sky130_fd_pr__cap_mim_m3_2 W=12.96 L=14.40 MF=1 m=1
-XMPC vdd vc vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.4 W=13.32 nf=1 ad=3.8628 as=3.8628 pd=27.22 ps=27.22 nrd=0.0217717717717718
-+ nrs=0.0217717717717718 sa=0 sb=0 sd=0 mult=1 m=1
 .ends
 
 .GLOBAL GND

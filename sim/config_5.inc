@@ -1,6 +1,6 @@
 .param T_REF=200n
 * sim length ~100*T_REF: longer than the ~60*T_REF lock time (README) to observe settled behavior
-.param T_SIM=20u
+.param T_SIM=21u
 * R = 1
 .param VR0=0
 .param VR1=0

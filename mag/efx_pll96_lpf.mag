@@ -1,177 +1,188 @@
 magic
 tech sky130A
-timestamp 1794679347
+magscale 1 2
+timestamp 1795839347
+<< error_p >>
+rect 11662 -7200 11664 -6946
+rect 11916 -7344 11918 -7200
+rect 13639 -8208 13644 -8136
 << error_s >>
-rect 1252 7730 1314 9108
-rect 18 7668 1314 7730
-rect 1404 7730 1466 9108
-rect 2638 7730 2700 9108
-rect 1404 7668 2700 7730
-rect 2790 7730 2852 9108
-rect 4024 7730 4086 9108
-rect 2790 7668 4086 7730
-rect 4176 7730 4238 9108
-rect 4176 7668 5472 7730
-rect 18 7516 1314 7578
-rect 1252 6200 1314 7516
-rect 18 6138 1314 6200
-rect 1404 7516 2700 7578
-rect 1404 6200 1466 7516
-rect 2638 6200 2700 7516
-rect 1404 6138 2700 6200
-rect 2790 7516 4086 7578
-rect 2790 6200 2852 7516
-rect 4024 6200 4086 7516
-rect 2790 6138 4086 6200
-rect 4176 7516 5472 7578
-rect 4176 6200 4238 7516
-rect 4176 6138 5472 6200
-rect 18 5986 1314 6048
-rect 1252 4670 1314 5986
-rect 18 4608 1314 4670
-rect 1404 5986 2700 6048
-rect 1404 4670 1466 5986
-rect 2638 4670 2700 5986
-rect 1404 4608 2700 4670
-rect 2790 5986 4086 6048
-rect 2790 4670 2852 5986
-rect 4024 4670 4086 5986
-rect 2790 4608 4086 4670
-rect 4176 5986 5472 6048
-rect 4176 4670 4238 5986
-rect 4176 4608 5472 4670
-rect 18 4456 1314 4518
-rect 1252 3140 1314 4456
-rect 18 3078 1314 3140
-rect 1404 4456 2700 4518
-rect 1404 3140 1466 4456
-rect 2638 3140 2700 4456
-rect 1404 3078 2700 3140
-rect 2790 4456 4086 4518
-rect 2790 3140 2852 4456
-rect 4024 3140 4086 4456
-rect 2790 3078 4086 3140
-rect 4176 4456 5472 4518
-rect 4176 3140 4238 4456
-rect 4176 3078 5472 3140
-rect 18 2926 1314 2988
-rect 1252 1610 1314 2926
-rect 18 1548 1314 1610
-rect 1404 2926 2700 2988
-rect 1404 1610 1466 2926
-rect 2638 1610 2700 2926
-rect 1404 1548 2700 1610
-rect 2790 2926 4086 2988
-rect 2790 1610 2852 2926
-rect 4024 1610 4086 2926
-rect 2790 1548 4086 1610
-rect 4176 2926 5472 2988
-rect 4176 1610 4238 2926
-rect 4176 1548 5472 1610
-rect 18 1396 1314 1458
-rect 1252 18 1314 1396
-rect 1404 1396 2700 1458
-rect 1404 18 1466 1396
-rect 2638 18 2700 1396
-rect 2790 1396 4086 1458
-rect 2790 18 2852 1396
-rect 4024 18 4086 1396
-rect 4176 1396 5472 1458
-rect 4176 18 4238 1396
+rect -5402 2412 -5364 2520
+rect -5148 2124 -5110 2412
+<< poly >>
+rect -3240 2052 -3204 2124
+rect -3132 2052 -3096 2124
+rect -3024 2052 -2988 2124
+rect -2916 2052 -2880 2124
+rect -2808 2052 -2772 2124
+rect -2700 2052 -2664 2124
+rect -2592 2052 -2556 2124
+rect -2484 2052 -2448 2124
+rect -2376 2052 -2340 2124
+<< locali >>
+rect -3204 1980 -3132 2196
+rect -2988 1980 -2916 2196
+rect -2772 1980 -2700 2196
+rect -2556 1980 -2484 2196
+rect -2340 1980 -2268 2196
+use efx_pll96_dbuf  efx_pll96_dbuf_0
+timestamp 1794972532
+transform 1 0 -4824 0 1 648
+box -180 -72 576 720
+use efx_pll96_dbuf  efx_pll96_dbuf_1
+timestamp 1794972532
+transform 1 0 -4104 0 1 648
+box -180 -72 576 720
+use efx_pll96_dbuf  efx_pll96_dbuf_2
+timestamp 1794972532
+transform 1 0 -3384 0 1 648
+box -180 -72 576 720
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_0
-timestamp 1794679347
-transform 1 0 18 0 1 36
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 36 0 1 72
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_1
-timestamp 1794679347
-transform 1 0 1404 0 1 36
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 2988 0 1 72
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_2
-timestamp 1794679347
-transform 1 0 18 0 1 1566
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 5940 0 1 72
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_3
-timestamp 1794679347
-transform 1 0 18 0 1 3096
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 8892 0 1 72
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_4
-timestamp 1794679347
-transform 1 0 18 0 1 4626
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 11844 0 1 72
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_5
-timestamp 1794679347
-transform 1 0 18 0 1 6156
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 8892 0 1 3384
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_6
-timestamp 1794679347
-transform 1 0 1404 0 1 1566
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 11844 0 1 3384
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_7
-timestamp 1794679347
-transform 1 0 1404 0 1 3096
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 5940 0 1 3384
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_8
-timestamp 1794679347
-transform 1 0 1404 0 1 4626
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 2988 0 1 3384
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_9
-timestamp 1794679347
-transform 1 0 1404 0 1 6156
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 36 0 1 3384
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_10
-timestamp 1794679347
-transform 1 0 2790 0 1 36
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 8892 0 1 6696
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_11
-timestamp 1794679347
-transform 1 0 2790 0 1 1566
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 11844 0 1 6696
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_12
-timestamp 1794679347
-transform 1 0 2790 0 1 3096
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 5940 0 1 6696
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_13
-timestamp 1794679347
-transform 1 0 2790 0 1 4626
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 2988 0 1 6696
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_14
-timestamp 1794679347
-transform 1 0 2790 0 1 6156
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 36 0 1 6696
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_15
-timestamp 1794679347
-transform 1 0 4176 0 1 36
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 8892 0 1 10008
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_16
-timestamp 1794679347
-transform 1 0 4176 0 1 1566
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 11844 0 1 10008
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_17
-timestamp 1794679347
-transform 1 0 4176 0 1 3096
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 5940 0 1 10008
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_18
-timestamp 1794679347
-transform 1 0 4176 0 1 4626
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 2988 0 1 10008
+box -36 -72 2628 2880
 use efx_pll96_lpf_unit  efx_pll96_lpf_unit_19
-timestamp 1794679347
-transform 1 0 4176 0 1 6156
-box -18 -36 1314 1440
-use efx_pll96_lpf_unit  efx_pll96_lpf_unit_20
-timestamp 1794679347
-transform 1 0 4176 0 1 7686
-box -18 -36 1314 1440
-use efx_pll96_lpf_unit  efx_pll96_lpf_unit_21
-timestamp 1794679347
-transform 1 0 2790 0 1 7686
-box -18 -36 1314 1440
-use efx_pll96_lpf_unit  efx_pll96_lpf_unit_22
-timestamp 1794679347
-transform 1 0 1404 0 1 7686
-box -18 -36 1314 1440
-use efx_pll96_lpf_unit  efx_pll96_lpf_unit_23
-timestamp 1794679347
-transform 1 0 18 0 1 7686
-box -18 -36 1314 1440
+timestamp 1795839347
+transform 1 0 36 0 1 10008
+box -36 -72 2628 2880
+use efx_pll96_vco  efx_pll96_vco_0
+timestamp 1795820311
+transform 1 0 3024 0 1 -8316
+box -2844 -144 10620 5976
+use nmos_n4_f1_l150_tl_tr_lvt  nmos_n4_f1_l150_tl_tr_lvt_0
+timestamp 1795838471
+transform 1 0 -4932 0 1 1872
+box -216 -36 324 180
+use nmos_n4_f9_l150_tl_tr_lvt  nmos_n4_f9_l150_tl_tr_lvt_0
+timestamp 1795838471
+transform 1 0 -4536 0 1 1872
+box -216 -36 1188 180
+use nmos_n4_f9_l150_tl_tr_lvt  nmos_n4_f9_l150_tl_tr_lvt_1
+timestamp 1795838471
+transform 1 0 -3276 0 1 1872
+box -216 -36 1188 180
+use nmos_n4_f9_l150_tl_tr_lvt  nmos_n4_f9_l150_tl_tr_lvt_2
+timestamp 1795838471
+transform 1 0 -2016 0 1 1872
+box -216 -36 1188 180
+use pmos_n6_f1_l150_tl_tr  pmos_n6_f1_l150_tl_tr_0
+timestamp 1795838471
+transform 1 0 -4932 0 1 2160
+box -216 -36 324 252
+use pmos_n6_f9_l150_tl_tr  pmos_n6_f9_l150_tl_tr_0
+timestamp 1795838471
+transform 1 0 -4536 0 1 2160
+box -216 -36 1188 252
+use pmos_n6_f9_l150_tl_tr  pmos_n6_f9_l150_tl_tr_1
+timestamp 1795838471
+transform 1 0 -3276 0 1 2160
+box -216 -36 1188 252
+use pmos_n6_f9_l150_tl_tr  pmos_n6_f9_l150_tl_tr_2
+timestamp 1795838471
+transform 1 0 -2016 0 1 2160
+box -216 -36 1188 252
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_0
+timestamp 1795838471
+transform 0 1 324 -1 0 -972
+box -108 -36 108 3492
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_1
+timestamp 1795838471
+transform 0 1 4140 -1 0 -972
+box -108 -36 108 3492
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_2
+timestamp 1795838471
+transform 0 1 7956 -1 0 -972
+box -108 -36 108 3492
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_3
+timestamp 1795838471
+transform 0 1 7956 -1 0 -1188
+box -108 -36 108 3492
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_4
+timestamp 1795838471
+transform 0 1 4140 -1 0 -1188
+box -108 -36 108 3492
+use ppolyres_w0p69_rl72_nwell  ppolyres_w0p69_rl72_nwell_5
+timestamp 1795838471
+transform 0 1 324 -1 0 -1188
+box -108 -36 108 3492
+use sky130_efx_lvdig__tapvpwrvgnd_1  sky130_efx_lvdig__tapvpwrvgnd_1_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794067076
+transform 1 0 -5544 0 1 1836
+box -36 -108 180 684
+use sky130_efx_lvdig__tapvpwrvgnd_1  sky130_efx_lvdig__tapvpwrvgnd_1_1
+timestamp 1794067076
+transform 1 0 -2808 0 1 684
+box -36 -108 180 684
 << end >>

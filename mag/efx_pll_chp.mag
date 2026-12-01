@@ -1,0 +1,293 @@
+magic
+tech sky130A
+timestamp 1796126266
+<< error_s >>
+rect 306 972 3870 1063
+rect 306 828 3870 919
+<< nwell >>
+rect -414 684 306 1080
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_0
+timestamp 1796126266
+transform 1 0 18 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_1
+timestamp 1796126266
+transform 1 0 342 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_2
+timestamp 1796126266
+transform 1 0 666 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_3
+timestamp 1796126266
+transform 1 0 990 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_4
+timestamp 1796126266
+transform 1 0 1314 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_5
+timestamp 1796126266
+transform 1 0 1638 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_6
+timestamp 1796126266
+transform 1 0 1962 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l360_tl_tr  nmos_n4_f1_l360_tl_tr_7
+timestamp 1796126266
+transform 1 0 2286 0 1 198
+box -108 -18 180 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_0
+timestamp 1796126266
+transform 1 0 18 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_1
+timestamp 1796126266
+transform 1 0 -306 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_2
+timestamp 1796126266
+transform 1 0 -306 0 1 198
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_3
+timestamp 1796126266
+transform 1 0 -630 0 1 198
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_4
+timestamp 1796126266
+transform 1 0 -630 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_5
+timestamp 1796126266
+transform 1 0 -954 0 1 198
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_6
+timestamp 1796126266
+transform 1 0 -954 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_7
+timestamp 1796126266
+transform 1 0 342 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_8
+timestamp 1796126266
+transform 1 0 666 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_9
+timestamp 1796126266
+transform 1 0 990 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_10
+timestamp 1796126266
+transform 1 0 1314 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_11
+timestamp 1796126266
+transform 1 0 1638 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_12
+timestamp 1796126266
+transform 1 0 1962 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_13
+timestamp 1796126266
+transform 1 0 2286 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_14
+timestamp 1796126266
+transform 1 0 2610 0 1 18
+box -108 -18 288 90
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_15
+timestamp 1796126266
+transform 1 0 2934 0 1 18
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_0
+timestamp 1796126266
+transform 1 0 -306 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_1
+timestamp 1796126266
+transform 1 0 -306 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_2
+timestamp 1796126266
+transform 1 0 -306 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_3
+timestamp 1796126266
+transform 1 0 18 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_4
+timestamp 1796126266
+transform 1 0 18 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_5
+timestamp 1796126266
+transform 1 0 18 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_6
+timestamp 1796126266
+transform 1 0 342 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_7
+timestamp 1796126266
+transform 1 0 342 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_8
+timestamp 1796126266
+transform 1 0 342 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_9
+timestamp 1796126266
+transform 1 0 666 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_10
+timestamp 1796126266
+transform 1 0 666 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_11
+timestamp 1796126266
+transform 1 0 666 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_12
+timestamp 1796126266
+transform 1 0 990 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_13
+timestamp 1796126266
+transform 1 0 990 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_14
+timestamp 1796126266
+transform 1 0 990 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_15
+timestamp 1796126266
+transform 1 0 1314 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_16
+timestamp 1796126266
+transform 1 0 1314 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_17
+timestamp 1796126266
+transform 1 0 1314 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_18
+timestamp 1796126266
+transform 1 0 1638 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_19
+timestamp 1796126266
+transform 1 0 1638 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_20
+timestamp 1796126266
+transform 1 0 1638 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_21
+timestamp 1796126266
+transform 1 0 1962 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_22
+timestamp 1796126266
+transform 1 0 1962 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_23
+timestamp 1796126266
+transform 1 0 1962 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_24
+timestamp 1796126266
+transform 1 0 2286 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_25
+timestamp 1796126266
+transform 1 0 2286 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_26
+timestamp 1796126266
+transform 1 0 2286 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_27
+timestamp 1796126266
+transform 1 0 2610 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_28
+timestamp 1796126266
+transform 1 0 2610 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_29
+timestamp 1796126266
+transform 1 0 2610 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_30
+timestamp 1796126266
+transform 1 0 2934 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_31
+timestamp 1796126266
+transform 1 0 2934 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_32
+timestamp 1796126266
+transform 1 0 2934 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_33
+timestamp 1796126266
+transform 1 0 3258 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_34
+timestamp 1796126266
+transform 1 0 3258 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_35
+timestamp 1796126266
+transform 1 0 3258 0 1 702
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_36
+timestamp 1796126266
+transform 1 0 3582 0 1 990
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_37
+timestamp 1796126266
+transform 1 0 3582 0 1 846
+box -108 -18 288 90
+use pmos_n4_f1_l1440_tl_tr_lvt  pmos_n4_f1_l1440_tl_tr_lvt_38
+timestamp 1796126266
+transform 1 0 3582 0 1 702
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_0
+timestamp 1796126266
+transform 1 0 -306 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_1
+timestamp 1796126266
+transform 1 0 18 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_2
+timestamp 1796126266
+transform 1 0 342 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_3
+timestamp 1796126266
+transform 1 0 666 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_4
+timestamp 1796126266
+transform 1 0 990 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_5
+timestamp 1796126266
+transform 1 0 1314 0 1 450
+box -108 -18 288 90
+use pmos_n4_f2_l420_tl_tr  pmos_n4_f2_l420_tl_tr_6
+timestamp 1796126266
+transform 1 0 1638 0 1 450
+box -108 -18 288 90
+use pmos_n6_f1_l1440_tl_lvt  pmos_n6_f1_l1440_tl_lvt_0
+timestamp 1796126266
+transform 1 0 -630 0 1 954
+box -108 -18 216 126
+<< end >>

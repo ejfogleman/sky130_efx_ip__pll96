@@ -1,5 +1,4 @@
-v {xschem version=3.4.5 file_version=1.2
-}
+v {xschem version=3.4.7 file_version=1.2}
 G {}
 K {}
 V {}
@@ -44,10 +43,10 @@ C {devices/code_shown.sym} -260 140 0 0 {name=s1 only_toplevel=false value="* ej
 .lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice tt
 .option temp=27
 .param VDD=1.8
-.param VCSC=0
-.param VRSC1=1.8
-.param VRSC0=1.8
-.param VC=0.9
+.param VCSC=1.8
+.param VRSC1=0
+.param VRSC0=0
+.param VC=1.1
 "}
 C {devices/code_shown.sym} 580 140 0 0 {name=s2 only_toplevel=false value="* Run transient
 * default reltol=1e-3 vntol=1e-6 abstol=1e-12
@@ -56,11 +55,44 @@ C {devices/code_shown.sym} 580 140 0 0 {name=s2 only_toplevel=false value="* Run
    save all 
    ac dec 10 1k 1g
    let i_mag = mag(i(v_vc))
+   let i_phase = 180/pi*ph(i(v_vc))+180
    meas ac i_at_1k find i_mag at=1k
    print i_at_1k/6.283/1e3
    meas ac i_at_100meg find i_mag at=100meg
    print i_at_100meg/6.283/100e6
    write tb_efx_pll96_lpf.raw
+*  Sweep csc = 0,1; rsc = 00,01,11; vc = 0.25, 0.5, 0.75 x VDD.
+*  i_phase is the filter admittance phase; it dips where the impedance
+*  phase lead peaks. f_pk = frequency of that extremum, ph_min = i_phase there,
+*  C_1k = capacitance seen at 1 kHz.
+   echo csc rsc1 rsc0 vc f_pk ph_min C_1k
+   foreach csc 0 1
+      foreach rsc1 0 1
+         foreach rsc0 0 1
+            if $rsc1 <= $rsc0
+               foreach vc 0.45 0.9 1.35
+                  let vb = 1.8*$csc
+                  alter v38 dc = $&vb
+                  let vb = 1.8*$rsc1
+                  alter v1 dc = $&vb
+                  let vb = 1.8*$rsc0
+                  alter v3 dc = $&vb
+                  alter v_vc dc = $vc
+                  ac dec 100 1k 1g
+                  let i_phase = 180/pi*ph(i(v_vc))+180
+                  let dph = deriv(i_phase)
+                  meas ac f_pk when dph=0 rise=1
+                  meas ac ph_min min i_phase
+                  let i_mag = mag(i(v_vc))
+                  meas ac i_1k find i_mag at=1k
+                  let c_1k = i_1k/(2*pi*1e3)
+                  echo $csc $rsc1 $rsc0 $vc $&f_pk $&ph_min $&c_1k
+                  destroy
+               end
+            end
+         end
+      end
+   end
 .endc
 .end"}
 C {vsource.sym} 480 -140 0 0 {name=V_VC value="\{VC\} AC=1" savecurrent=true}
@@ -78,3 +110,5 @@ C {copyright.sym} -90 40 0 0 {name=s3 place=header value="* Copyright (c) Eric F
 * SPDX-License-Identifier: Apache-2.0"}
 C {lab_wire.sym} 500 -220 0 0 {name=p52 sig_type=std_logic lab=vc2}
 C {noconn.sym} 500 -220 0 0 {name=l5}
+C {devices/code.sym} -280 330 0 0 {name=s4 only_toplevel=false value="tcleval(* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
+.include $::LVDIG_SPICE/sky130_efx_lvdig_c.spice)"}

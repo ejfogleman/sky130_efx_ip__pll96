@@ -29,13 +29,13 @@ N 0 -130 200 -130 {lab=vc}
 C {title_efx.sym} 0 0 0 0 {name=l1 author="designer"}
 C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fogleman 2026 
 * SPDX-License-Identifier: Apache-2.0"}
-C {sky130_fd_pr/cap_mim_m3_1.sym} 200 -330 0 1 {name=CMIM3 model=cap_mim_m3_1 W=12.96 L=14.40 MF=1 spiceprefix=X}
-C {sky130_fd_pr/cap_mim_m3_2.sym} 200 -430 2 0 {name=CMIM4 model=cap_mim_m3_2 W=12.96 L=14.40 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 200 -330 0 1 {name=CMIM3 model=cap_mim_m3_1 W=13.32 L=15.48 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_2.sym} 200 -430 2 0 {name=CMIM4 model=cap_mim_m3_2 W=13.32 L=15.48 MF=1 spiceprefix=X}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 200 -180 3 0 {name=MPC
-W=13.32
-L=5.4
+W=28.8
+L=5.58
 body=vdd
-nf=1
+nf=2
 mult=1
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"

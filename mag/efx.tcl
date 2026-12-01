@@ -485,10 +485,10 @@ proc efx::mos_check {nmos parameters} {
         puts stderr "efx: vt must be one of $vts; using std"
         set vt std
     }
-    # project rule (pfet_01v8_lvt needs 0.35, poly.1b)
-    if {$vt eq "lvt" && $length < 2 * $L - 1e-9} {
+    # project rule (pfet_01v8_lvt needs 0.35, poly.1b); nfet_01v8_lvt takes 0.15
+    if {!$nmos && $vt eq "lvt" && $length < 2 * $L - 1e-9} {
         set length [expr {2 * $L}]
-        puts stderr "efx: lvt needs length >= 2L; using $length"
+        puts stderr "efx: pmos lvt needs length >= 2L; using $length"
     }
     if {![string is boolean -strict $butted]} {set butted 0}
     set butted [expr {$butted ? 1 : 0}]
@@ -548,7 +548,7 @@ proc efx::mos_dialog {nmos parameters} {
     magic::add_checkbox rtap "Right body tap" $parameters
     magic::add_checkbox tgate "Top gate" $parameters
     magic::add_checkbox bgate "Bottom gate" $parameters
-    magic::add_selectlist vt "Threshold (lvt: length >= 2L)" \
+    magic::add_selectlist vt [expr {$nmos ? "Threshold" : "Threshold (lvt: length >= 2L)"}] \
         [expr {$nmos ? {std lvt} : {std lvt hvt}}] $parameters
 }
 

@@ -1,0 +1,30 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795820311
+<< nwell >>
+rect -108 -36 108 3384
+<< xpolycontact >>
+rect -69 2900 69 3332
+rect -69 16 69 448
+<< ppolyres >>
+rect -69 448 69 2900
+<< locali >>
+rect -72 3332 72 3348
+rect -72 2900 -69 3332
+rect 69 2900 72 3332
+rect -72 16 -69 448
+rect 69 16 72 448
+rect -72 0 72 16
+<< labels >>
+rlabel xpolycontact 0 18 0 18 0 R1
+port 1 nsew
+rlabel xpolycontact 0 3330 0 3330 0 R2
+port 2 nsew
+rlabel nwell 90 1674 90 1674 0 B
+port 3 nsew
+<< properties >>
+string gencell ppolyres
+string library efx
+string parameters w 0.69 rl 69 nwell 1
+<< end >>

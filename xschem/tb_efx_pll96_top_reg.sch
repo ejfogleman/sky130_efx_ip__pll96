@@ -131,7 +131,8 @@ C {devices/code_shown.sym} 10 120 0 0 {name=s1 only_toplevel=false value="* PLL 
 .param VDD=1.8
 .param TD_REF=50n
 .param T_RF=300p
-.param T_RAMP=50n
+.param T_EN=50n
+.param T_EN_RF=100p
 .param CP=10f
 .param CLOAD=10f
 .param IB=1u
@@ -144,6 +145,9 @@ C {devices/code_shown.sym} 10 120 0 0 {name=s1 only_toplevel=false value="* PLL 
 
 *** mode-dependent options
 .include config.inc
+
+*** start state: supplies, bias and chp_en present at t=0; divr_en and vco_en
+*** switch on at T_EN (edge T_EN_RF)
 "}
 C {devices/code.sym} 10 610 0 0 {name=s4 only_toplevel=false value="tcleval(* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
 .include $::LVDIG_SPICE/sky130_efx_lvdig_c.spice)"}
@@ -217,17 +221,17 @@ C {devices/code_shown.sym} 860 120 0 0 {name=s2 only_toplevel=false value="* Run
 "}
 C {copyright.sym} 0 40 0 0 {name=s3 place=header value="* Copyright (c) Eric Fogleman 2025 
 * SPDX-License-Identifier: Apache-2.0"}
-C {vsource.sym} 990 -810 0 0 {name=V_VDD_REF value="0 PWL(0 0 \{T_RAMP\} \{VDD\})" savecurrent=true}
+C {vsource.sym} 990 -810 0 0 {name=V_VDD_REF value=\{VDD\} savecurrent=true}
 C {gnd.sym} 990 -780 0 0 {name=l10 lab=GND}
 C {lab_wire.sym} 990 -890 0 1 {name=p13 sig_type=std_logic lab=vdd_ref}
 C {vsource.sym} 20 -780 0 0 {name=V1 value="0 PULSE(0 \{VDD\} \{TD_REF\} \{T_RF\} \{T_RF\} \{T_REF/2\} \{T_REF\})"}
 C {gnd.sym} 20 -750 0 0 {name=l3 lab=GND}
 C {lab_wire.sym} 460 -950 0 0 {name=p5 sig_type=std_logic lab=clk}
 C {efx_pll96.sym} 650 -730 0 0 {name=xpll}
-C {vsource.sym} 1180 -810 0 0 {name=V_VDD_VCO value="0 PWL(0 0 \{T_RAMP\} \{VDD\})" savecurrent=true}
+C {vsource.sym} 1180 -810 0 0 {name=V_VDD_VCO value=\{VDD\} savecurrent=true}
 C {gnd.sym} 1180 -780 0 0 {name=l2 lab=GND}
 C {lab_wire.sym} 1180 -890 0 1 {name=p1 sig_type=std_logic lab=vdd_vco}
-C {vsource.sym} 1370 -810 0 0 {name=V_VDD_DIV value="0 PWL(0 0 \{T_RAMP\} \{VDD\})" savecurrent=true}
+C {vsource.sym} 1370 -810 0 0 {name=V_VDD_DIV value=\{VDD\} savecurrent=true}
 C {gnd.sym} 1370 -780 0 0 {name=l6 lab=GND}
 C {lab_wire.sym} 1370 -890 0 1 {name=p4 sig_type=std_logic lab=vdd_div}
 C {gnd.sym} 820 -490 0 0 {name=l7 lab=GND}
@@ -272,7 +276,7 @@ C {lab_wire.sym} 460 -830 0 0 {name=p44 sig_type=std_logic lab=cpb2
 }
 C {lab_wire.sym} 460 -770 0 0 {name=p45 sig_type=std_logic lab=csc
 }
-C {vsource.sym} 30 -170 0 0 {name=V10 value=\{VDIVR_EN\} savecurrent=false}
+C {vsource.sym} 30 -170 0 0 {name=V10 value="0 PWL(0 0 \{T_EN\} 0 \{T_EN+T_EN_RF\} \{VDIVR_EN\})" savecurrent=false}
 C {gnd.sym} 30 -140 0 0 {name=V13 lab=GND
 value=\{VS3\}}
 C {lab_wire.sym} 30 -250 0 1 {name=p46 sig_type=std_logic lab=divr_en}
@@ -342,7 +346,7 @@ value=\{VS3\}}
 C {lab_wire.sym} 1150 -250 0 1 {name=p64 sig_type=std_logic lab=rsc0}
 C {lab_wire.sym} 460 -690 0 0 {name=p15 sig_type=std_logic lab=vco_en
 }
-C {vsource.sym} 1310 -170 0 0 {name=V4 value=\{VVCO_EN\} savecurrent=false}
+C {vsource.sym} 1310 -170 0 0 {name=V4 value="0 PWL(0 0 \{T_EN\} 0 \{T_EN+T_EN_RF\} \{VVCO_EN\})" savecurrent=false}
 C {gnd.sym} 1310 -140 0 0 {name=V7 lab=GND
 value=\{VS3\}}
 C {lab_wire.sym} 1310 -250 0 1 {name=p16 sig_type=std_logic lab=vco_en}
