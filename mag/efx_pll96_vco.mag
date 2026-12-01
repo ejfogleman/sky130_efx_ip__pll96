@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795820311
+timestamp 1796132634
 << error_s >>
 rect 8638 1116 8640 1370
 rect 8892 972 8894 1116
@@ -508,7 +508,7 @@ timestamp 1795394961
 transform 1 0 10368 0 1 0
 box -2736 2078 0 5976
 use efx_pll96_vco_test  efx_pll96_vco_test_0
-timestamp 1795820311
+timestamp 1795394730
 transform 1 0 0 0 1 0
 box -2736 72 1332 2268
 use sky130_efx_lvdig__tapvpwrvgnd_1  sky130_efx_lvdig__tapvpwrvgnd_1_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
