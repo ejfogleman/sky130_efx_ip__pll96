@@ -129,6 +129,11 @@ x4 q[4] q[3] q[2] net9 gnd gnd vdd vdd sky130_efx_lvdig__nor3_2
 x13 net9 net8 ld_b net6 gnd gnd vdd vdd sky130_efx_lvdig__and3_1
 x18 ld_b ld gnd gnd vdd vdd sky130_efx_lvdig__inv_2
 x19 clk_f ld_b gnd gnd vdd vdd sky130_efx_lvdig__inv_1
+xdcap[4] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[3] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[2] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[1] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[0] gnd gnd vdd vdd sky130_efx_lvdig__decap20
 .ends
 
 .GLOBAL GND

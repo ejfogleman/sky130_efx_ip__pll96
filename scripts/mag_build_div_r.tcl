@@ -6,7 +6,7 @@
 #
 # Floorplan (y up):
 #   top row    (flipped)  : tap | and2_2 x3 | mux2_2 x1 | dfrbp_2 xdff0 | tap
-#   bottom row (unflipped): tap | mux2_2 x2 | dfrbp_2 xdff1 | tap | fillers
+#   bottom row (unflipped): tap | mux2_2 x2 | dfrbp_2 xdff1 | tap | decap20
 # Rails (met1, from the cells): VGND -0.54..0.18, shared VPWR 2.70..3.42,
 # VGND 5.94..6.66.
 # Pins: clk, en, r[1], r[0] on met2 at the top edge (clk leftmost);
@@ -44,7 +44,7 @@ proc width {cell} {
 
 set ROWS [list \
     [list $Ytop 1 {tapvpwrvgnd_1 {and2_2 x3} {mux2_2 x1} {dfrbp_2 xdff0} tapvpwrvgnd_1}] \
-    [list $Ybot 0 {tapvpwrvgnd_1 {mux2_2 x2} {dfrbp_2 xdff1} tapvpwrvgnd_1 filler8 filler8 filler4}]]
+    [list $Ybot 0 {tapvpwrvgnd_1 {mux2_2 x2} {dfrbp_2 xdff1} tapvpwrvgnd_1 decap20}]]
 
 load $cellname
 array set INST {}

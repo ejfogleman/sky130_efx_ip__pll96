@@ -1,5 +1,4 @@
-v {xschem version=3.4.5 file_version=1.2
-}
+v {xschem version=3.4.7 file_version=1.2}
 G {}
 K {}
 V {}
@@ -86,66 +85,39 @@ N 200 -690 200 -650 {lab=a_b}
 N 370 -720 370 -650 {lab=a_b}
 N 390 -420 390 -350 {lab=a_b}
 N 220 -770 430 -770 {lab=vdd}
-N 120 -220 660 -220 {lab=gnd}
+N 200 -220 660 -220 {lab=gnd}
 N 200 -650 350 -650 {lab=a_b}
 N 350 -350 390 -350 {lab=a_b}
 N 350 -350 350 -190 {lab=a_b}
 N 350 -650 350 -350 {lab=a_b}
 N 350 -190 780 -190 {lab=a_b}
-N 100 -280 120 -280 {lab=gnd}
-N 40 -420 60 -420 {lab=#net3}
-N 40 -280 60 -280 {lab=#net3}
-N 100 -470 100 -450 {lab=vdd}
-N 100 -420 120 -420 {lab=vdd}
-N 120 -470 120 -420 {lab=vdd}
-N 120 -280 120 -220 {lab=gnd}
-N 100 -250 100 -220 {lab=gnd}
-N 100 -220 120 -220 {lab=gnd}
-N 40 -380 40 -280 {lab=#net3}
-N 230 -470 250 -470 {lab=vdd}
-N 250 -470 660 -470 {
-lab=vdd}
-N 40 -380 100 -380 {
-lab=#net3}
-N 40 -420 40 -380 {lab=#net3}
-N 100 -390 100 -380 {lab=#net3}
-N 170 -420 190 -420 {lab=vlo}
-N 230 -470 230 -450 {lab=vdd}
-N 230 -420 250 -420 {lab=vdd}
-N 250 -470 250 -420 {lab=vdd}
-N 230 -390 230 -360 {lab=vhi}
-N 120 -470 230 -470 {lab=vdd}
-N 100 -360 100 -310 {
-lab=vlo}
-N 100 -360 170 -360 {
-lab=vlo}
-N 170 -420 170 -360 {lab=vlo}
-N 230 -360 330 -360 {
-lab=vhi}
 N 330 -460 330 -360 {
 lab=vhi}
 N 330 -460 450 -460 {
 lab=vhi}
-N 170 -360 170 -240 {
-lab=vlo}
-N 170 -240 430 -240 {
-lab=vlo}
-N 20 -520 200 -520 {
+N 60 -520 60 -220 {
 lab=gnd}
-N 20 -520 20 -220 {
+N 60 -220 200 -220 {
 lab=gnd}
-N 20 -220 100 -220 {
-lab=gnd}
-N 0 -220 20 -220 {
+N 0 -220 60 -220 {
 lab=gnd}
 N -10 -650 140 -650 {
 lab=a}
-N 100 -770 100 -470 {
+N 20 -770 200 -770 {
 lab=vdd}
-N 100 -770 200 -770 {
-lab=vdd}
-N 100 -470 120 -470 {lab=vdd}
-N -0 -770 100 -770 {
+N 200 -470 200 -450 {lab=vdd}
+N 330 -320 330 -240 {lab=vlo}
+N 330 -240 430 -240 {lab=vlo}
+N 200 -320 330 -320 {lab=vlo}
+N 200 -320 200 -300 {lab=vlo}
+N 200 -240 200 -220 {lab=gnd}
+N 200 -360 330 -360 {lab=vhi}
+N 200 -390 200 -360 {lab=vhi}
+N 60 -520 200 -520 {lab=gnd}
+N 20 -770 20 -470 {lab=vdd}
+N 200 -470 660 -470 {lab=vdd}
+N 20 -470 200 -470 {lab=vdd}
+N -0 -770 20 -770 {
 lab=vdd}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
 C {iopin.sym} 0 -770 0 1 {name=p1 lab=vdd}
@@ -298,47 +270,17 @@ spiceprefix=X
 C {opin.sym} 780 -190 0 0 {name=p5 lab=a_b}
 C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fogleman 2025 
 * SPDX-License-Identifier: Apache-2.0"}
-C {sky130_fd_pr/nfet_01v8.sym} 80 -280 0 0 {name=MN40
-W=0.72
-L=0.15
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
-C {sky130_fd_pr/pfet_01v8_hvt.sym} 80 -420 0 0 {name=MP40
-W=0.72
-L=0.15
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_01v8_hvt
-spiceprefix=X
-}
-C {sky130_fd_pr/pfet_01v8_hvt.sym} 210 -420 0 0 {name=MP41
-W=0.72
-L=0.15
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_01v8_hvt
-spiceprefix=X
-}
-C {lab_wire.sym} 320 -240 0 0 {name=p7 sig_type=std_logic lab=vlo}
+C {lab_wire.sym} 320 -320 0 0 {name=p7 sig_type=std_logic lab=vlo}
 C {lab_wire.sym} 320 -360 0 0 {name=p8 sig_type=std_logic lab=vhi}
+C {sky130_fd_pr/res_generic_po.sym} 200 -420 0 0 {name=R1
+W=0.45
+L=0.54
+model=res_generic_po
+spiceprefix=X
+mult=1}
+C {sky130_fd_pr/res_generic_po.sym} 200 -270 0 0 {name=R0
+W=0.45
+L=0.54
+model=res_generic_po
+spiceprefix=X
+mult=1}

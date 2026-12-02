@@ -189,3 +189,4 @@ C {lab_wire.sym} 450 -80 0 0 {name=p3 sig_type=std_logic lab=ld}
 C {lab_wire.sym} 210 -150 0 0 {name=p27 sig_type=std_logic lab=clk_bb}
 C {sky130_efx_lvdig__inv_1.sym} 860 -80 0 1 {name=x19 VGND=gnd VNB=gnd VPB=vdd VPWR=vdd prefix=sky130_efx_lvdig__ }
 C {lab_wire.sym} 710 -80 0 0 {name=p28 sig_type=std_logic lab=ld_b}
+C {sky130_efx_lvdig__decap20.sym} 1220 -1450 0 0 {name=xdcap[4:0] VGND=gnd VNB=gnd VPB=vdd VPWR=vdd }

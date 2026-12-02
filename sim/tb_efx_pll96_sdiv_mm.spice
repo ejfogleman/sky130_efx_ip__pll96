@@ -134,6 +134,7 @@ x3 clk en net6 gnd gnd vdd vdd sky130_efx_lvdig__and2_2
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
+xdcap gnd gnd vdd vdd sky130_efx_lvdig__decap20
 .ends
 
 

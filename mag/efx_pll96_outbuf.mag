@@ -1,0 +1,284 @@
+magic
+tech sky130A
+timestamp 1796162546
+<< checkpaint >>
+rect -648 -684 2988 1296
+<< locali >>
+rect 90 495 126 504
+rect 90 477 99 495
+rect 117 477 126 495
+rect 90 468 126 477
+rect 144 495 180 504
+rect 144 477 153 495
+rect 171 477 180 495
+rect 144 468 180 477
+rect 1566 495 1602 504
+rect 1566 477 1575 495
+rect 1593 477 1602 495
+rect 1566 468 1602 477
+rect 1620 495 1656 504
+rect 1620 477 1629 495
+rect 1647 477 1656 495
+rect 1620 468 1656 477
+rect 342 153 378 162
+rect 90 135 126 144
+rect 90 117 99 135
+rect 117 117 126 135
+rect 342 135 351 153
+rect 369 135 378 153
+rect 342 126 378 135
+rect 1152 135 1188 144
+rect 90 108 126 117
+rect 1152 117 1161 135
+rect 1179 117 1188 135
+rect 1152 108 1188 117
+rect 1458 135 1494 144
+rect 1458 117 1467 135
+rect 1485 117 1494 135
+rect 1458 108 1494 117
+rect 1602 135 1638 144
+rect 1602 117 1611 135
+rect 1629 117 1638 135
+rect 1602 108 1638 117
+rect 1836 135 1872 144
+rect 1836 117 1845 135
+rect 1863 117 1872 135
+rect 1836 108 1872 117
+<< viali >>
+rect 99 477 117 495
+rect 153 477 171 495
+rect 1575 477 1593 495
+rect 1629 477 1647 495
+rect 99 117 117 135
+rect 351 135 369 153
+rect 1161 117 1179 135
+rect 1467 117 1485 135
+rect 1611 117 1629 135
+rect 1845 117 1863 135
+<< metal1 >>
+rect 0 645 54 648
+rect 0 615 21 645
+rect 51 615 54 645
+rect 0 612 54 615
+rect 2286 645 2340 648
+rect 2286 615 2289 645
+rect 2319 615 2340 645
+rect 2286 612 2340 615
+rect 90 501 126 504
+rect 90 471 93 501
+rect 123 471 126 501
+rect 90 468 126 471
+rect 144 495 1602 504
+rect 144 477 153 495
+rect 171 477 1575 495
+rect 1593 477 1602 495
+rect 144 468 1602 477
+rect 1620 495 2340 504
+rect 1620 477 1629 495
+rect 1647 477 2340 495
+rect 1620 468 2340 477
+rect 0 288 36 324
+rect 2304 288 2340 324
+rect 342 159 378 162
+rect 0 141 126 144
+rect 0 111 93 141
+rect 123 111 126 141
+rect 342 129 345 159
+rect 375 129 378 159
+rect 342 126 378 129
+rect 1152 141 1188 144
+rect 0 108 126 111
+rect 1152 111 1155 141
+rect 1185 111 1188 141
+rect 1152 108 1188 111
+rect 1458 141 1494 144
+rect 1458 111 1461 141
+rect 1491 111 1494 141
+rect 1458 108 1494 111
+rect 1602 141 1638 144
+rect 1602 111 1605 141
+rect 1635 111 1638 141
+rect 1602 108 1638 111
+rect 1836 135 2340 144
+rect 1836 117 1845 135
+rect 1863 117 2340 135
+rect 1836 108 2340 117
+rect 0 -3 54 0
+rect 0 -33 21 -3
+rect 51 -33 54 -3
+rect 0 -36 54 -33
+rect 2286 -3 2340 0
+rect 2286 -33 2289 -3
+rect 2319 -33 2340 -3
+rect 2286 -36 2340 -33
+<< via1 >>
+rect 21 615 51 645
+rect 2289 615 2319 645
+rect 93 495 123 501
+rect 93 477 99 495
+rect 99 477 117 495
+rect 117 477 123 495
+rect 93 471 123 477
+rect 93 135 123 141
+rect 93 117 99 135
+rect 99 117 117 135
+rect 117 117 123 135
+rect 93 111 123 117
+rect 345 153 375 159
+rect 345 135 351 153
+rect 351 135 369 153
+rect 369 135 375 153
+rect 345 129 375 135
+rect 1155 135 1185 141
+rect 1155 117 1161 135
+rect 1161 117 1179 135
+rect 1179 117 1185 135
+rect 1155 111 1185 117
+rect 1461 135 1491 141
+rect 1461 117 1467 135
+rect 1467 117 1485 135
+rect 1485 117 1491 135
+rect 1461 111 1491 117
+rect 1605 135 1635 141
+rect 1605 117 1611 135
+rect 1611 117 1629 135
+rect 1629 117 1635 135
+rect 1605 111 1635 117
+rect 21 -33 51 -3
+rect 2289 -33 2319 -3
+<< metal2 >>
+rect 18 645 54 648
+rect 18 615 21 645
+rect 51 615 54 645
+rect 18 -3 54 615
+rect 2286 645 2322 648
+rect 2286 615 2289 645
+rect 2319 615 2322 645
+rect 90 501 126 504
+rect 90 471 93 501
+rect 123 471 126 501
+rect 90 141 126 471
+rect 90 111 93 141
+rect 123 111 126 141
+rect 342 248 378 270
+rect 342 220 346 248
+rect 374 220 378 248
+rect 342 159 378 220
+rect 342 129 345 159
+rect 375 129 378 159
+rect 1458 248 1494 270
+rect 1458 220 1462 248
+rect 1490 220 1494 248
+rect 342 126 378 129
+rect 1152 141 1188 144
+rect 90 108 126 111
+rect 1152 111 1155 141
+rect 1185 111 1188 141
+rect 1152 68 1188 111
+rect 1458 141 1494 220
+rect 1458 111 1461 141
+rect 1491 111 1494 141
+rect 1458 108 1494 111
+rect 1602 141 1638 144
+rect 1602 111 1605 141
+rect 1635 111 1638 141
+rect 1152 40 1156 68
+rect 1184 40 1188 68
+rect 1152 18 1188 40
+rect 1602 68 1638 111
+rect 1602 40 1606 68
+rect 1634 40 1638 68
+rect 1602 18 1638 40
+rect 18 -33 21 -3
+rect 51 -33 54 -3
+rect 18 -36 54 -33
+rect 2286 -3 2322 615
+rect 2286 -33 2289 -3
+rect 2319 -33 2322 -3
+rect 2286 -36 2322 -33
+<< via2 >>
+rect 346 220 374 248
+rect 1462 220 1490 248
+rect 1156 40 1184 68
+rect 1606 40 1634 68
+<< metal3 >>
+rect 342 248 1494 252
+rect 342 220 346 248
+rect 374 220 1462 248
+rect 1490 220 1494 248
+rect 342 216 1494 220
+rect 1152 68 1638 72
+rect 1152 40 1156 68
+rect 1184 40 1606 68
+rect 1634 40 1638 68
+rect 1152 36 1638 40
+use sky130_efx_lvdig__decap20  decap20_2 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794265330
+transform 1 0 324 0 -1 612
+box 0 -54 360 342
+use sky130_efx_lvdig__decap20  decap20_3
+timestamp 1794265330
+transform 1 0 684 0 -1 612
+box 0 -54 360 342
+use sky130_efx_lvdig__decap20  decap20_4
+timestamp 1794265330
+transform 1 0 1044 0 -1 612
+box 0 -54 360 342
+use sky130_efx_lvdig__filler8  filler8_5 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794266171
+transform 1 0 1404 0 -1 612
+box 0 -54 144 342
+use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_1 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794067076
+transform 1 0 0 0 -1 612
+box -18 -54 90 342
+use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_6
+timestamp 1794067076
+transform 1 0 2268 0 -1 612
+box -18 -54 90 342
+use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_7
+timestamp 1794067076
+transform 1 0 0 0 1 0
+box -18 -54 90 342
+use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_8
+timestamp 1794067076
+transform 1 0 2268 0 1 0
+box -18 -54 90 342
+use sky130_efx_lvdig__clkinv_2  x1 ../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794021122
+transform 1 0 72 0 -1 612
+box 0 -54 252 342
+use sky130_efx_lvdig__dfxbp_2  x2 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794174690
+transform 1 0 72 0 1 0
+box 0 -54 1512 342
+use sky130_efx_lvdig__clkinv_8  x3 ../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794021122
+transform 1 0 1548 0 -1 612
+box 0 -54 720 342
+use sky130_efx_lvdig__clkbuf_8  x4 ../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794021122
+transform 1 0 1584 0 1 0
+box 0 -54 684 342
+<< labels >>
+flabel metal1 s 0 108 36 144 0 FreeSans 144 0 0 0 in
+port 1 nsew
+flabel metal1 s 2304 468 2340 504 0 FreeSans 144 0 0 0 out_vco
+port 2 nsew
+flabel metal1 s 2304 108 2340 144 0 FreeSans 144 0 0 0 out_vco_div2
+port 3 nsew
+flabel metal1 s 0 288 36 324 0 FreeSans 144 0 0 0 vdd
+port 4 nsew power default
+flabel metal1 s 2304 288 2340 324 0 FreeSans 144 0 0 0 vdd
+port 4 nsew power default
+flabel metal1 s 0 -36 36 0 0 FreeSans 144 0 0 0 gnd
+port 5 nsew ground default
+flabel metal1 s 2304 -36 2340 0 0 FreeSans 144 0 0 0 gnd
+port 5 nsew ground default
+flabel metal1 s 0 612 36 648 0 FreeSans 144 0 0 0 gnd
+port 5 nsew ground default
+flabel metal1 s 2304 612 2340 648 0 FreeSans 144 0 0 0 gnd
+port 5 nsew ground default
+<< properties >>
+string FIXED_BBOX 0 -54 2340 666
+<< end >>

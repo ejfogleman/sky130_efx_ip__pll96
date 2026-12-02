@@ -1,23 +1,42 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796135797
+timestamp 1796182204
 << error_p >>
-rect -6984 21168 144 21350
-rect -6984 20880 144 21062
+rect -10080 21168 -468 21350
+rect -10080 20880 -468 21062
 rect -15194 8424 -15156 8532
 rect -14940 8136 -14902 8424
 rect 1690 -828 1692 -574
 rect 1944 -972 1946 -828
 rect 3667 -1836 3672 -1764
-use efx_pll96_chp  efx_pll96_chp_0 ~/Projects/sky130_efx_ip__pll96/mag
+<< error_s >>
+rect -468 21168 144 21350
+rect -468 20880 144 21062
+use efx_pll96_chp  efx_pll96_chp_0
 timestamp 1796126266
 transform 1 0 -7596 0 1 19224
 box -2124 0 7740 2160
+use efx_pll96_div_f  efx_pll96_div_f_0
+timestamp 1796146255
+transform 1 0 -9792 0 1 -4932
+box 0 -108 10260 2628
+use efx_pll96_div_r  efx_pll96_div_r_0
+timestamp 1796146248
+transform 1 0 828 0 1 19404
+box -36 -108 6012 1332
 use efx_pll96_lpf  efx_pll96_lpf_0
 timestamp 1796132660
 transform 1 0 -9792 0 1 6012
 box -5580 -1296 14472 12888
+use efx_pll96_outbuf  efx_pll96_outbuf_0
+timestamp 1796162546
+transform 1 0 1404 0 1 -4860
+box -36 -108 4716 1332
+use efx_pll96_pfd  efx_pll96_pfd_0
+timestamp 1796159862
+transform 1 0 828 0 1 20700
+box -36 -108 5148 2628
 use efx_pll96_vco  efx_pll96_vco_0
 timestamp 1796132634
 transform 1 0 -6948 0 1 -1944

@@ -349,8 +349,6 @@ N 1610 -280 1610 -230 {lab=mn1d}
 N 2250 -300 2250 -280 {lab=mn1d}
 N 1790 -450 1790 -400 {lab=mp21cg}
 N 1850 -420 1850 -400 {lab=mp21cg}
-N 1200 -330 2540 -330 {
-lab=mn1cg}
 N 2000 -1000 2250 -1000 {
 lab=vdd}
 N 1850 -130 2250 -130 {
@@ -409,8 +407,6 @@ N 810 -930 2430 -930 {
 lab=mp1g}
 N 2540 -930 2540 -800 {lab=ibnp_1u}
 N 1940 -800 2540 -800 {lab=ibnp_1u}
-N 2500 -130 2580 -130 {
-lab=gnd}
 N 280 -580 790 -580 {lab=ibnp_1u}
 N 280 -610 280 -580 {
 lab=ibnp_1u}
@@ -431,25 +427,11 @@ N 520 -750 520 -640 {lab=vdd}
 N 390 -750 520 -750 {lab=vdd}
 N 650 -750 650 -640 {lab=vdd}
 N 670 -750 670 -730 {lab=mp1g}
-N 2540 -330 2540 -200 {lab=mn1cg}
-N 2400 -160 2410 -160 {lab=gnd}
-N 2400 -160 2400 -130 {lab=gnd}
-N 2250 -130 2400 -130 {
-lab=gnd}
-N 2470 -160 2480 -160 {lab=gnd}
-N 2480 -160 2480 -130 {lab=gnd}
-N 2400 -130 2480 -130 {
-lab=gnd}
-N 2500 -160 2510 -160 {lab=gnd}
-N 2500 -160 2500 -130 {lab=gnd}
-N 2480 -130 2500 -130 {
-lab=gnd}
-N 2570 -160 2580 -160 {lab=gnd}
-N 2580 -160 2580 -130 {lab=gnd}
 N 1450 -200 1570 -200 {lab=#net2}
-N 1760 -200 2440 -200 {lab=mn1g}
 N 1760 -200 1760 -60 {lab=mn1g}
 N 1200 -60 1760 -60 {lab=mn1g}
+N 1760 -200 2210 -200 {lab=mn1g}
+N 1200 -330 2210 -330 {lab=mn1cg}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
 C {iopin.sym} -90 -1000 0 1 {name=p1 lab=vdd}
 C {iopin.sym} 580 -130 0 1 {name=p2 lab=gnd}
@@ -1148,21 +1130,6 @@ sa=0 sb=0 sd=0
 model=nfet_01v8
 spiceprefix=X
 }
-C {sky130_fd_pr/nfet3_01v8.sym} 2540 -180 1 0 {name=MNCAP2
-W=28.8
-L=5.58
-body=gnd
-nf=2
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
 C {ipin.sym} 2750 -780 0 1 {name=p38 lab=vc2}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -690 0 0 {name=MP1
 W=0.72
@@ -1319,21 +1286,6 @@ ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
 nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
 sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
-spiceprefix=X
-}
-C {sky130_fd_pr/nfet3_01v8.sym} 2440 -180 1 0 {name=MNCAP1
-W=28.8
-L=5.58
-body=gnd
-nf=2
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/res_high_po_0p35.sym} 670 -700 0 0 {name=R1

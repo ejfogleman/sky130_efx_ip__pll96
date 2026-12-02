@@ -40,6 +40,7 @@ FET = {"L", "W", "nf", "ad", "as", "pd", "ps", "nrd", "nrs", "sa", "sb", "sd", "
 PDK_DEVICES = [
     # (model regex, terminals, allowed keys, required keys)
     (r"sky130_fd_pr__(special_)?[np]fet_\w+", 4, FET, {"L", "W"}),
+    (r"sky130_fd_pr__res_generic_\w+", 2, {"L", "W", "mult", "m"}, {"L"}),  # no body
     (r"sky130_fd_pr__res_\w+", 3, {"L", "W", "mult", "m"}, {"L"}),
     (r"sky130_fd_pr__cap_mim_\w+", 2, {"W", "L", "MF", "m", "mult"}, {"W", "L"}),
     (r"sky130_fd_pr__cap_var_\w+", 3, {"W", "L", "VM", "m", "mult"}, {"W", "L"}),

@@ -348,6 +348,9 @@ x5 net2 net1 gnd gnd vdd vdd sky130_efx_lvdig__dlygate4sd3_1
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
+xdcap[1] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[0] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap2 gnd gnd vdd vdd sky130_efx_lvdig__decap10
 .ends
 
 
@@ -558,8 +561,6 @@ XMN25C mp21cg mn1cg net7 gnd sky130_fd_pr__nfet_01v8 L=0.36 W=0.72 nf=1 ad='int(
 + pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
 XMN4[5] mn1cg mn1cg net8 gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
 + pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XMNCAP2 gnd mn1cg gnd gnd sky130_fd_pr__nfet_01v8 L=5.58 W=28.8 nf=2 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
 XMP1 net12 mp21cg mp20d vdd sky130_fd_pr__pfet_01v8_lvt L=0.42 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
 + pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
 XMP2 net13 mp21cg net12 vdd sky130_fd_pr__pfet_01v8_lvt L=0.42 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
@@ -580,8 +581,6 @@ XMPCAP2 vdd mp1g vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176
 + nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
 XMPCAP3 vdd ibnp_1u vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76
 + nrd=0.0100694444444444 nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
-XMNCAP1 gnd mn1g gnd gnd sky130_fd_pr__nfet_01v8 L=5.58 W=28.8 nf=2 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
 XR1 net16 mp1g vdd sky130_fd_pr__res_high_po_0p35 L=11.34 mult=1 m=1
 XR2 net11 net16 vdd sky130_fd_pr__res_high_po_0p35 L=11.34 mult=1 m=1
 XR3 net17 net11 vdd sky130_fd_pr__res_high_po_0p35 L=11.34 mult=1 m=1
@@ -694,6 +693,9 @@ x4 net3 out_vco_div2 gnd gnd vdd vdd sky130_efx_lvdig__clkbuf_8
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
+xdcap[2] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[1] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[0] gnd gnd vdd vdd sky130_efx_lvdig__decap20
 .ends
 
 
@@ -719,6 +721,7 @@ x3 clk en net6 gnd gnd vdd vdd sky130_efx_lvdig__and2_2
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
+xdcap gnd gnd vdd vdd sky130_efx_lvdig__decap20
 .ends
 
 
@@ -762,6 +765,11 @@ x4 q[4] q[3] q[2] net9 gnd gnd vdd vdd sky130_efx_lvdig__nor3_2
 x13 net9 net8 ld_b net6 gnd gnd vdd vdd sky130_efx_lvdig__and3_1
 x18 ld_b ld gnd gnd vdd vdd sky130_efx_lvdig__inv_2
 x19 clk_f ld_b gnd gnd vdd vdd sky130_efx_lvdig__inv_1
+xdcap[4] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[3] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[2] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[1] gnd gnd vdd vdd sky130_efx_lvdig__decap20
+xdcap[0] gnd gnd vdd vdd sky130_efx_lvdig__decap20
 .ends
 
 
@@ -821,12 +829,8 @@ XMN20 net2 vhi a_b gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)
 * SPDX-License-Identifier: Apache-2.0
 
 **** end user architecture code
-XMN40 vlo net3 gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XMP40 net3 net3 vdd vdd sky130_fd_pr__pfet_01v8_hvt L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
-XMP41 vhi vlo vdd vdd sky130_fd_pr__pfet_01v8_hvt L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
-+ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XR1 vhi vdd sky130_fd_pr__res_generic_po W=0.45 L=0.54 m=1
+XR0 gnd vlo sky130_fd_pr__res_generic_po W=0.45 L=0.54 m=1
 .ends
 
 

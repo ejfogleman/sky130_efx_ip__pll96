@@ -105,3 +105,4 @@ C {opin.sym} 880 -280 0 0 {name=p7 lab=clk_r}
 C {sky130_efx_lvdig__and2_2.sym} 120 -450 2 1 {name=x3 VGND=gnd VNB=gnd VPB=vdd VPWR=vdd prefix=sky130_efx_lvdig__ }
 C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fogleman 2025 
 * SPDX-License-Identifier: Apache-2.0"}
+C {sky130_efx_lvdig__decap20.sym} 1010 -470 0 0 {name=xdcap VGND=gnd VNB=gnd VPB=vdd VPWR=vdd }

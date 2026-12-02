@@ -1,8 +1,9 @@
 magic
 tech sky130A
-timestamp 1796138150
+timestamp 1796146248
 << checkpaint >>
-rect -648 -684 3636 1296
+rect -648 -360 3636 1296
+rect -648 -684 3618 -360
 << locali >>
 rect 738 513 774 522
 rect 90 495 126 504
@@ -411,19 +412,11 @@ rect 558 40 562 68
 rect 590 40 2128 68
 rect 2156 40 2160 68
 rect 558 36 2160 40
-use sky130_efx_lvdig__filler4  filler4_7 ../dependencies/sky130_efx_ip__lvdig/mag
-timestamp 1794266170
-transform 1 0 2916 0 1 0
-box -18 -54 90 342
-use sky130_efx_lvdig__filler8  filler8_5 ../dependencies/sky130_efx_ip__lvdig/mag
-timestamp 1794266171
+use sky130_efx_lvdig__decap20  decap20_5 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1794265330
 transform 1 0 2628 0 1 0
-box 0 -54 144 342
-use sky130_efx_lvdig__filler8  filler8_6
-timestamp 1794266171
-transform 1 0 2772 0 1 0
-box 0 -54 144 342
-use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_1 ../dependencies/sky130_efx_ip__lvdig/mag
+box 0 -54 360 342
+use sky130_efx_lvdig__tapvpwrvgnd_1  tapvpwrvgnd_1_1 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
 timestamp 1794067076
 transform 1 0 0 0 -1 612
 box -18 -54 90 342

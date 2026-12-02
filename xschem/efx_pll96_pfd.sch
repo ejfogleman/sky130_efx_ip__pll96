@@ -89,3 +89,4 @@ C {lab_wire.sym} 500 -460 0 0 {name=p20 sig_type=std_logic lab=y_par
 }
 C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fogleman 2025 
 * SPDX-License-Identifier: Apache-2.0"}
+C {sky130_efx_lvdig__decap10.sym} 600 -120 0 0 {name=xdcap[4:0] VGND=gnd VNB=gnd VPB=vdd VPWR=vdd prefix=sky130_efx_lvdig__ }
