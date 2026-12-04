@@ -5,13 +5,9 @@ V {}
 S {}
 E {}
 T {100 uA} 490 -800 0 0 0.4 0.4 {}
-T {Approximate VCO range
-vc = 0.9 V ==> 70.8 MHz (tst_mid)
-vc = 0.6 V ==> 122 MHz (tst_lo)} 620 -540 0 0 0.4 0.4 {}
 N 70 -530 70 -480 {lab=vdd}
 N 830 -740 870 -740 {lab=vdd}
 N 530 -600 530 -570 {lab=GND}
-N 830 -690 940 -690 {lab=vcon}
 N 830 -710 1030 -710 {lab=vcop}
 N 490 -740 530 -740 {
 lab=vdd_vco}
@@ -38,9 +34,10 @@ N 460 -620 530 -620 {
 lab=en}
 N 400 -530 400 -480 {
 lab=en}
+N 830 -690 990 -690 {lab=vcon}
 C {vsource.sym} 70 -450 0 0 {name=V_VDD value=\{VDD\} savecurrent=false}
 C {gnd.sym} 70 -420 0 0 {name=l10 lab=GND}
-C {devices/code_shown.sym} -30 -180 0 0 {name=s1 only_toplevel=false value="* ejf_delaycell test
+C {devices/code_shown.sym} -30 -180 0 0 {name=s1 only_toplevel=false value="* vco test
 .lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice ff_ll
 .option temp=125
 .param VDD=1.8
@@ -73,18 +70,8 @@ C {lab_wire.sym} 70 -530 0 1 {name=p13 sig_type=std_logic lab=vdd}
 C {lab_wire.sym} 870 -740 0 1 {name=p3 sig_type=std_logic lab=vdd}
 C {gnd.sym} 530 -570 0 0 {name=l20 lab=GND}
 C {parax_cap.sym} 1030 -700 0 0 {name=C1 gnd=0 value=\{CP\} m=1}
-C {parax_cap.sym} 940 -680 0 0 {name=C2 gnd=0 value=\{CP\} m=1}
 C {lab_wire.sym} 870 -710 0 1 {name=p14 sig_type=std_logic lab=vcop}
-C {lab_wire.sym} 870 -690 0 1 {name=p15 sig_type=std_logic lab=vcon}
-C {title_efx.sym} 200 -310 0 0 {name=l1 author="ejfogleman"
-value="* ejf_delaycell test
-.lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice tt
-.option temp=27
-.param VDD=1.8
-.param I_PULSE=0
-.param I_SRC=100u
-.param CP=10f
-"}
+C {title_efx.sym} 200 -310 0 0 {name=l1 author="ejfogleman"}
 C {vsource.sym} 180 -640 0 0 {name=V3 value="\{VC\} PWL(0 0 1n \{VC\})"}
 C {lab_wire.sym} 460 -700 0 1 {name=p9 sig_type=std_logic lab=vc}
 C {efx_pll96_vco.sym} 680 -700 0 0 {name=xvco}
@@ -121,3 +108,5 @@ value=\{VS3\}}
 C {lab_wire.sym} 400 -530 0 1 {name=p7 sig_type=std_logic lab=en}
 C {devices/code.sym} -40 220 0 0 {name=s4 only_toplevel=false value="tcleval(* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
 .include $::LVDIG_SPICE/sky130_efx_lvdig_c.spice)"}
+C {parax_cap.sym} 990 -680 0 0 {name=C2 gnd=0 value=\{CP\} m=1}
+C {lab_wire.sym} 870 -690 0 1 {name=p8 sig_type=std_logic lab=vcon}

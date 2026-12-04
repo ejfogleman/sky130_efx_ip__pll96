@@ -53,8 +53,6 @@ N 1700 -540 1720 -540 {
 lab=vdd_div}
 N 1720 -620 1720 -540 {
 lab=vdd_div}
-N 1700 -490 1810 -490 {
-lab=vco_outn}
 N 1790 -510 1790 -330 {
 lab=vco_outp}
 N 1700 -510 1790 -510 {
@@ -220,10 +218,11 @@ N 1780 -290 2170 -290 {
 lab=gnd_div}
 N 1050 -480 1270 -480 {lab=vc2}
 N 1270 -570 1270 -480 {lab=vc2}
-N 1250 -400 1370 -400 {lab=gnd_vco}
-N 1350 -420 1400 -420 {lab=vco_tst[0]}
-N 1350 -420 1350 -230 {lab=vco_tst[0]}
-N 1270 -230 1350 -230 {lab=vco_tst[0]}
+N 1350 -420 1400 -420 {lab=vco_en}
+N 1350 -420 1350 -230 {lab=vco_en}
+N 1270 -230 1350 -230 {lab=vco_en}
+N 1270 -400 1370 -400 {lab=gnd_vco}
+N 1700 -490 1800 -490 {lab=vco_outn}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
 C {efx_pll96_lpf.sym} 1250 -630 0 0 {name=xlpf}
 C {efx_pll96_pfd.sym} 480 -500 0 0 {name=xpfd}
@@ -274,5 +273,5 @@ C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fog
 * SPDX-License-Identifier: Apache-2.0"}
 C {efx_pll96_div_f.sym} 2000 -380 0 0 {name=x1}
 C {lab_wire.sym} 1230 -480 0 0 {name=p15 sig_type=std_logic lab=vc2}
-C {noconn.sym} 1810 -490 0 1 {name=l2}
+C {noconn.sym} 1800 -490 0 1 {name=l2}
 C {ipin.sym} 1270 -230 0 0 {name=p16 lab=vco_en}

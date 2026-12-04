@@ -1,0 +1,93 @@
+** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/tb_efx_pll96_vco_ls.sch
+
+* Copyright (c) Eric Fogleman 2026
+* SPDX-License-Identifier: Apache-2.0
+
+**.subckt tb_efx_pll96_vco_ls
+V_VDD vdd GND {VDD}
+.save i(v_vdd)
+V_IN in GND 0 PULSE(0 {VIN} {TD} {T_RF} {T_RF} {PW} {PER})
+x1 vdd in out GND efx_pll96_vco_ls2
+C1 out 0 {CL} m=1
+**** begin user architecture code
+
+* vco_ls2 test
+.lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice tt
+.option temp=27
+.param VDD=1.8
+.param VIN=1.0
+.param FREQ=96e6
+.param PER={1/FREQ}
+.param T_RF=1n
+.param PW={PER/2-T_RF}
+.param TD=5n
+.param CL=20f
+.param T_SIM=200n
+.csparam t_sim = {T_SIM}
+.csparam vin_p = {VIN}
+
+
+
+* Run transient; measure one output period starting at T_SIM/2
+.control
+   set num_threads=1
+   save all
+   tran 5p $&t_sim 0 5p
+   write tb_efx_pll96_vco_ls.raw
+   let vmid = vin_p/2
+   let t_m = t_sim/2
+   meas tran tr1 when v(out)=0.9 rise=1 td=$&t_m
+   let tr1n = tr1 + 1p
+   meas tran tr2 when v(out)=0.9 rise=1 td=$&tr1n
+   meas tran tf1 when v(out)=0.9 fall=1 td=$&tr1
+   let duty_pct = 100*(tf1-tr1)/(tr2-tr1)
+   let f_out = 1/(tr2-tr1)
+   meas tran tin_r when v(in)=$&vmid rise=1 td=$&t_m
+   meas tran tout_r when v(out)=0.9 rise=1 td=$&tin_r
+   meas tran tin_f when v(in)=$&vmid fall=1 td=$&t_m
+   meas tran tout_f when v(out)=0.9 fall=1 td=$&tin_f
+   let tpd_lh = tout_r - tin_r
+   let tpd_hl = tout_f - tin_f
+   meas tran t10r when v(out)=0.18 rise=1 td=$&t_m
+   meas tran t90r when v(out)=1.62 rise=1 td=$&t10r
+   meas tran t90f when v(out)=1.62 fall=1 td=$&t_m
+   meas tran t10f when v(out)=0.18 fall=1 td=$&t90f
+   let t_rise = t90r - t10r
+   let t_fall = t10f - t90f
+   meas tran idd_avg avg i(v_vdd) from=$&tr1 to=$&tr2
+   meas tran out_max max v(out) from=$&tr1 to=$&tr2
+   meas tran out_min min v(out) from=$&tr1 to=$&tr2
+   print f_out duty_pct tpd_lh tpd_hl t_rise t_fall idd_avg out_min out_max
+.endc
+
+
+
+* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
+.include /home/ejf/Projects/sky130_efx_ip__pll96/dependencies/sky130_efx_ip__lvdig/spice/sky130_efx_lvdig_c.spice
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  efx_pll96_vco_ls2.sym # of pins=4
+** sym_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_vco_ls2.sym
+** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_vco_ls2.sch
+.subckt efx_pll96_vco_ls2 vdd in out gnd
+*.ipin in
+*.opin out
+*.iopin vdd
+*.iopin gnd
+**** begin user architecture code
+
+* Copyright (c) Eric Fogleman 2025
+* SPDX-License-Identifier: Apache-2.0
+
+**** end user architecture code
+XR1 a net1 vdd sky130_fd_pr__res_high_po_0p35 L=30 mult=1 m=1
+XC1 a in sky130_fd_pr__cap_mim_m3_1 W=10 L=5 MF=1 m=1
+x1 a out gnd gnd vdd vdd sky130_efx_lvdig__clkinv_8
+XR2 net1 net2 vdd sky130_fd_pr__res_high_po_0p35 L=30 mult=1 m=1
+XR3 net2 out vdd sky130_fd_pr__res_high_po_0p35 L=30 mult=1 m=1
+.ends
+
+.GLOBAL GND
+.end

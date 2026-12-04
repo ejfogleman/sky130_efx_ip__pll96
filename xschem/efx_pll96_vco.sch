@@ -5,7 +5,7 @@ V {}
 S {}
 E {}
 T {100 uA} 460 -840 0 0 0.4 0.4 {}
-T {Level shift to divider supply} 1120 -330 0 0 0.4 0.4 {}
+T {Level shift to CMOS swing} 1140 -320 0 0 0.4 0.4 {}
 T {34 uA (test only)} 960 -840 0 0 0.4 0.4 {hcenter=true}
 T {34 uA (test only)} 970 -390 0 0 0.4 0.4 {hcenter=true}
 T {Test mode to drive vco vc to fixed
@@ -18,38 +18,22 @@ tst[2],tst[1],tst[0]
 0,1,1 ==> 0.6 V (2/6) 
 0,1,0 ==> 0 V
 0,0,0 ==> NORMAL MODE} 1450 -780 0 0 0.4 0.4 {}
-N 280 -240 340 -240 {lab=x0n}
-N 280 -220 340 -220 {lab=x0p}
-N 640 -200 640 -160 {lab=gnd_vco}
-N 640 -240 700 -240 {lab=x1p}
-N 640 -220 700 -220 {lab=x1n}
-N 1000 -200 1000 -160 {lab=gnd_vco}
-N -80 -240 -20 -240 {lab=x2n}
-N -80 -350 -80 -240 {lab=x2n}
-N -80 -220 -80 -110 {lab=x2p}
-N -80 -220 -20 -220 {lab=x2p}
-N 680 -310 1040 -310 {lab=vhi}
+N 190 -240 240 -240 {lab=x4}
 N 500 -810 500 -750 {lab=vdd_vco}
 N 1430 -200 1430 -160 {lab=gnd_vco}
-N 1410 -220 1520 -220 {lab=outn}
 N 500 -650 500 -630 {
 lab=rd3m[4:0]}
 N 280 -200 280 -160 {lab=gnd_vco}
-N 280 -160 640 -160 {
+N 920 -160 1430 -160 {
 lab=gnd_vco}
 N 1430 -360 1430 -260 {
 lab=vdd}
-N 1410 -240 1520 -240 {lab=outp}
-N 20 -160 280 -160 {
-lab=gnd_vco}
 N 1050 -500 1050 -480 {
 lab=#net1}
 N 1050 -730 1050 -700 {
 lab=#net2}
 N 250 -930 270 -930 {
 lab=tst[2:0]}
-N 500 -580 500 -310 {
-lab=vhi}
 N 510 -960 550 -960 {
 lab=vdd_vco}
 N 510 -940 550 -940 {
@@ -58,7 +42,6 @@ N 510 -920 550 -920 {
 lab=tst_b[2:0]}
 N 510 -900 550 -900 {
 lab=gnd_vco}
-N 500 -310 680 -310 {lab=vhi}
 N 1050 -810 1050 -780 {
 lab=vdd_vco}
 N 890 -810 890 -790 {
@@ -98,20 +81,6 @@ N 730 -920 770 -920 {
 lab=tst_b[1]}
 N 730 -940 770 -940 {
 lab=tst_bb[2]}
-N 280 -260 320 -260 {lab=vhi}
-N 320 -310 320 -260 {lab=vhi}
-N 320 -310 500 -310 {lab=vhi}
-N 640 -260 680 -260 {lab=vhi}
-N 680 -310 680 -260 {lab=vhi}
-N 1000 -260 1040 -260 {lab=vhi}
-N 1040 -310 1040 -260 {lab=vhi}
-N 280 -280 300 -280 {lab=vdd_vco}
-N 300 -330 300 -280 {lab=vdd_vco}
-N 640 -280 660 -280 {lab=vdd_vco}
-N 660 -330 660 -280 {lab=vdd_vco}
-N 300 -330 660 -330 {lab=vdd_vco}
-N 1000 -280 1020 -280 {lab=vdd_vco}
-N 1020 -330 1020 -280 {lab=vdd_vco}
 N 890 -400 1050 -400 {
 lab=gnd_vco}
 N 730 -810 730 -790 {
@@ -125,7 +94,6 @@ lab=vdd_vco}
 N 730 -720 890 -720 {lab=#net3}
 N 230 -1040 290 -1040 {lab=en}
 N 370 -1040 550 -1040 {lab=en_bb}
-N 660 -330 1020 -330 {lab=vdd_vco}
 N 1370 -640 1370 -600 {
 lab=vc}
 N 1390 -670 1390 -530 {lab=vdd_vco}
@@ -145,7 +113,6 @@ N 260 -730 380 -730 {lab=rd0m[4:0]}
 N 170 -810 500 -810 {lab=vdd_vco}
 N 170 -600 1370 -600 {lab=vc}
 N 230 -670 230 -330 {lab=vdd_vco}
-N 230 -330 300 -330 {lab=vdd_vco}
 N 730 -730 730 -720 {lab=#net3}
 N 890 -730 890 -720 {
 lab=#net3}
@@ -158,34 +125,71 @@ N 1210 -500 1370 -500 {lab=#net6}
 N 1050 -560 1210 -560 {lab=#net7}
 N 890 -500 1050 -500 {lab=#net1}
 N 890 -500 890 -480 {lab=#net1}
-N 1060 -350 1060 -240 {lab=x2n}
-N 1060 -220 1060 -110 {lab=x2p}
-N 1000 -240 1060 -240 {lab=x2n}
-N 1000 -220 1060 -220 {lab=x2p}
-N -80 -350 1060 -350 {
-lab=x2n}
-N -80 -110 1060 -110 {
-lab=x2p}
-N 640 -160 1000 -160 {
-lab=gnd_vco}
-N 1000 -160 1430 -160 {
-lab=gnd_vco}
 N 1050 -400 1470 -400 {
 lab=gnd_vco}
-N 1060 -240 1110 -240 {lab=x2n}
-N 1060 -220 1110 -220 {lab=x2p}
+N 1410 -240 1520 -240 {lab=outp}
+N 500 -570 500 -350 {lab=vhi}
+N 320 -240 400 -240 {lab=x0}
+N 440 -200 440 -160 {lab=gnd_vco}
+N 500 -240 560 -240 {lab=x1}
+N 600 -200 600 -160 {lab=gnd_vco}
+N 660 -240 720 -240 {lab=x2}
+N 440 -160 600 -160 {
+lab=gnd_vco}
+N 760 -200 760 -160 {lab=gnd_vco}
+N 600 -160 760 -160 {
+lab=gnd_vco}
+N 920 -200 920 -160 {lab=gnd_vco}
+N 760 -160 920 -160 {
+lab=gnd_vco}
+N 290 -330 290 -280 {lab=vdd_vco}
+N 230 -330 290 -330 {lab=vdd_vco}
+N 450 -330 450 -280 {lab=vdd_vco}
+N 290 -330 450 -330 {lab=vdd_vco}
+N 610 -330 610 -280 {lab=vdd_vco}
+N 450 -330 610 -330 {lab=vdd_vco}
+N 770 -330 770 -280 {lab=vdd_vco}
+N 610 -330 770 -330 {lab=vdd_vco}
+N 930 -330 930 -280 {lab=vdd_vco}
+N 770 -330 930 -330 {lab=vdd_vco}
+N 270 -350 270 -280 {lab=vhi}
+N 750 -350 910 -350 {lab=vhi}
+N 910 -350 910 -280 {lab=vhi}
+N 750 -350 750 -280 {lab=vhi}
+N 590 -350 750 -350 {lab=vhi}
+N 590 -350 590 -280 {lab=vhi}
+N 500 -350 590 -350 {lab=vhi}
+N 430 -350 430 -280 {lab=vhi}
+N 270 -350 430 -350 {lab=vhi}
+N 430 -350 500 -350 {lab=vhi}
+N 280 -160 440 -160 {lab=gnd_vco}
+N 170 -160 280 -160 {lab=gnd_vco}
+N 190 -310 190 -240 {lab=x4}
+N 1030 -260 1030 -240 {lab=x4}
+N 820 -240 820 -140 {lab=x3}
+N 820 -240 880 -240 {lab=x3}
+N 660 -240 660 -120 {lab=x2}
+N 640 -240 660 -240 {lab=x2}
+N 800 -240 820 -240 {lab=x3}
+N 500 -240 500 -100 {lab=x1}
+N 480 -240 500 -240 {lab=x1}
+N 1050 -240 1050 -140 {lab=x3}
+N 190 -310 1030 -310 {lab=x4}
+N 960 -240 1030 -240 {lab=x4}
+N 1030 -260 1110 -260 {lab=x4}
+N 1030 -310 1030 -260 {lab=x4}
+N 820 -140 1050 -140 {lab=x3}
+N 1050 -240 1110 -240 {lab=x3}
+N 1070 -220 1110 -220 {lab=x2}
+N 1070 -220 1070 -120 {lab=x2}
+N 660 -120 1070 -120 {lab=x2}
+N 500 -100 1090 -100 {lab=x1}
+N 1090 -200 1090 -100 {lab=x1}
+N 1090 -200 1110 -200 {lab=x1}
+N 1410 -220 1520 -220 {lab=outn}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
-C {efx_pll96_vco_dlycell.sym} 490 -230 0 0 {name=x1}
-C {efx_pll96_vco_dlycell.sym} 850 -230 0 0 {name=x2}
-C {efx_pll96_vco_dlycell.sym} 130 -230 0 0 {name=x0}
-C {lab_wire.sym} 300 -240 0 1 {name=p4 sig_type=std_logic lab=x0n}
-C {lab_wire.sym} 660 -220 0 1 {name=p5 sig_type=std_logic lab=x1n}
-C {lab_wire.sym} 1020 -240 0 1 {name=p6 sig_type=std_logic lab=x2n}
-C {lab_wire.sym} 300 -220 0 1 {name=p7 sig_type=std_logic lab=x0p}
-C {lab_wire.sym} 660 -240 0 1 {name=p8 sig_type=std_logic lab=x1p}
-C {lab_wire.sym} 1020 -220 0 1 {name=p10 sig_type=std_logic lab=x2p}
-C {lab_wire.sym} 350 -310 0 1 {name=p2 sig_type=std_logic lab=vhi}
-C {efx_pll96_vco_ls.sym} 1260 -230 0 0 {name=xls}
+C {lab_wire.sym} 520 -350 0 1 {name=p2 sig_type=std_logic lab=vhi}
+C {efx_pll96_vco_ls4.sym} 1260 -230 0 0 {name=xls}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 480 -600 0 0 {name=MP1[4:0]
 W=23.76
 L=2.38
@@ -203,10 +207,10 @@ spiceprefix=X
 }
 C {ipin.sym} 170 -600 0 0 {name=p11 lab=vc}
 C {iopin.sym} 170 -810 0 1 {name=p12 lab=vdd_vco}
-C {opin.sym} 1520 -240 0 0 {name=p13 lab=outp}
-C {iopin.sym} 20 -160 0 1 {name=p18 lab=gnd_vco}
+C {opin.sym} 1520 -240 0 0 {name=p13 lab=outp
+}
+C {iopin.sym} 170 -160 0 1 {name=p18 lab=gnd_vco}
 C {iopin.sym} 1430 -360 0 1 {name=p19 lab=vdd}
-C {opin.sym} 1520 -220 0 0 {name=p3 lab=outn}
 C {sky130_fd_pr/nfet3_01v8.sym} 870 -450 0 0 {name=M2
 W=1.08
 L=0.15
@@ -369,3 +373,15 @@ spiceprefix=X
 mult=1}
 C {lab_wire.sym} 350 -730 0 0 {name=p36 sig_type=std_logic lab=rd0m[4:0]}
 C {sky130_efx_lvdig__decap20.sym} 390 -860 0 0 {name=x5[1:0] VGND=gnd_vco VNB=gnd_vco VPB=vdd_vco VPWR=vdd_vco }
+C {efx_pll96_vco_inv4.sym} 280 -240 0 0 {name=x1[1:0]}
+C {efx_pll96_vco_inv4.sym} 440 -240 0 0 {name=x2[1:0]}
+C {efx_pll96_vco_inv4.sym} 600 -240 0 0 {name=x3[1:0]}
+C {efx_pll96_vco_inv4.sym} 760 -240 0 0 {name=x4[1:0]}
+C {efx_pll96_vco_inv4.sym} 920 -240 0 0 {name=x6[1:0]}
+C {lab_wire.sym} 350 -240 0 1 {name=p3 sig_type=std_logic lab=x0}
+C {lab_wire.sym} 510 -240 0 1 {name=p4 sig_type=std_logic lab=x1}
+C {lab_wire.sym} 670 -240 0 1 {name=p5 sig_type=std_logic lab=x2}
+C {lab_wire.sym} 830 -240 0 1 {name=p6 sig_type=std_logic lab=x3}
+C {lab_wire.sym} 990 -240 0 1 {name=p7 sig_type=std_logic lab=x4}
+C {opin.sym} 1520 -220 0 0 {name=p8 lab=outn
+}
