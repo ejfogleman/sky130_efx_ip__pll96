@@ -23,7 +23,7 @@ The signal path, left to right in the schematic above:
 * **Phase-frequency detector (`pfd`)** compares the divided reference with the feedback clock and produces complementary up/down pulses.
 * **Charge pump (`chp`)** converts the PFD pulses into current on the control node `vc`. The pump current is set from the bias input and programmed with `chp_b[2:0]`. A replica branch, referenced to the filter's sense-only node `vc2`, keeps the up and down currents matched. `chp_en` disables the pump.
 * **Loop filter (`lpf`)** is a second-order passive filter whose capacitors (`lpf_csc`) and resistor (`lpf_rsc[1:0]`) scale with the reference frequency to keep loop bandwidth and damping roughly constant across modes.
-* **VCO (`vco`)** is a differential ring oscillator with PMOS control, running from its own `vdd_vco` supply, with a level shifter into the divider domain. `vco_en` low disables the VCO by pulling `vc` to `vdd_vco`. Control word `vco_tst[2:0]` forces `vc` to fixed levels for open-loop VCO characterization (normal operation is `000`).
+* **VCO (`vco`)** is a five-stage single-ended ring oscillator running from its own `vdd_vco` supply. A PMOS current source controlled by `vc` feeds the ring's supply node, so a lower `vc` gives a higher frequency. A level shifter converts the ring output into the divider domain. `vco_en` low disables the VCO by pulling `vc` to `vdd_vco`. Control word `vco_tst[2:0]` forces `vc` to fixed levels for open-loop VCO characterization (normal operation is `000`).
 * **Feedback divider (`div_f`)** is a 5-bit synchronous down-counter clocked by the VCO, dividing by N = 2–32 (`divf_c[4:0]` = N − 1).
 * **Output buffer (`outbuf`)** drives `clk_out` at the VCO frequency and `clk_out_div2` at half the VCO frequency.
 
@@ -37,7 +37,7 @@ The reference, VCO and divider circuits use separate supply/ground pairs (`vdd_r
 | Supply Voltage | 1.71 | 1.8 | 1.89 | V | ±5%, all three supply domains |  |
 | Input frequency range | 4 |  | 16 | MHz |  |  |
 | Operating Temperature | 0 | 25 | 125 | °C |  |  |
-| Power Consumption |  | 378 |  | uW | From 1.8 V | 210 uA. Current VCO (2026-11-18: 6-leg tail, delay-cell parasitic C back-annotated), tt, 27 °C: top-level sim at 16 MHz input 356 uW (198 uA: vdd_ref 32, vdd_vco 103, vdd_div 63); 4-16 MHz input estimated at about 320-356 uW (178-198 uA) from the previous regression plus 24 uA, not yet run. Previous VCO, full regression (C-extracted lvdig cells): 277-312 uW (154-174 uA) |
+| Power Consumption |  | 378 |  | uW | From 1.8 V | 210 uA. Pre-layout sim, tt, 27 °C, 16 MHz input: 305 uW (170 uA: vdd_ref 29, vdd_vco 76, vdd_div 64); other inputs not yet simulated with the five-stage ring |
 | Lock time |  |  | 60 | T_ref | 15 us at 4 MHz, 3.75 us at 16 MHz (60 x R x T_ref if divr divides) |  |
 | Jitter (RMS) |  |  | 300 | ps | Meets USB 1.2 full-speed specification | Simulation and analysis |
 | Cycle-cycle jitter |  |  | 93 | ps | Meets USB 1.2 full-speed specification | Simulation and analysis |
@@ -55,7 +55,7 @@ The reference, VCO and divider circuits use separate supply/ground pairs (`vdd_r
 | --- | --- | --- |
 | vdd_ref | io | ref clock domain supply, 1.8 V+/-5%, 15-35 uA |
 | gnd_ref | io | ref clock domain gnd |
-| vdd_vco | io | vco domain supply, 1.8 V+/-5%, 110 uA (2026-11-18 sim: 103 uA at 96 MHz, about 107 uA at 100 MHz from the VCO bench) |
+| vdd_vco | io | vco domain supply, 1.8 V+/-5%, 110 uA (pre-layout sim: 76 uA at 96 MHz) |
 | gnd_vco | io | vco domain gnd |
 | vdd_div | io | divider domain supply, 1.8 V+/-5%, 75 uA |
 | gnd_div | io | divider domain gnd |
