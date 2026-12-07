@@ -19,7 +19,6 @@ N 610 -650 610 -630 {lab=vdd}
 N 610 -530 610 -490 {lab=z2}
 N 380 -650 610 -650 {lab=vdd}
 N 380 -530 380 -490 {lab=z1}
-N 1350 -370 1430 -370 {lab=y}
 N 380 -410 470 -410 {lab=y1}
 N 380 -430 380 -410 {lab=y1}
 N 520 -600 570 -600 {lab=y1}
@@ -57,31 +56,12 @@ N 290 -320 320 -320 {lab=a4}
 N 670 -320 700 -320 {lab=a3}
 N 850 -210 880 -210 {lab=a1}
 N 380 -390 380 -370 {lab=y1}
-N 1550 -390 1630 -390 {lab=y_b}
-N 1490 -460 1510 -460 {lab=y2}
-N 1490 -320 1510 -320 {lab=y2}
-N 1550 -650 1550 -490 {
-lab=vdd}
-N 1550 -390 1550 -350 {lab=y_b}
-N 1550 -290 1550 -130 {lab=gnd}
-N 1550 -430 1550 -390 {lab=y_b}
 N 110 -650 380 -650 {lab=vdd}
 N 110 -130 380 -130 {lab=gnd}
 N 930 -320 950 -320 {lab=y2}
 N 990 -370 990 -350 {lab=y1}
 N 1230 -320 1250 -320 {lab=y1}
 N 790 -390 930 -390 {lab=y2}
-N 1350 -650 1550 -650 {lab=vdd}
-N 1350 -130 1550 -130 {lab=gnd}
-N 1290 -460 1310 -460 {lab=y1}
-N 1290 -320 1310 -320 {lab=y1}
-N 1350 -650 1350 -490 {
-lab=vdd}
-N 1350 -370 1350 -350 {lab=y}
-N 1350 -290 1350 -130 {lab=gnd}
-N 1350 -430 1350 -370 {lab=y}
-N 1290 -370 1290 -320 {lab=y1}
-N 1490 -390 1490 -320 {lab=y2}
 N 930 -390 930 -320 {lab=y2}
 N 380 -370 990 -370 {lab=y1}
 N 1190 -390 1190 -350 {lab=y2}
@@ -91,13 +71,12 @@ N 990 -370 1250 -370 {lab=y1}
 N 990 -290 990 -130 {lab=gnd}
 N 610 -130 990 -130 {lab=gnd}
 N 1190 -290 1190 -130 {lab=gnd}
-N 1190 -130 1350 -130 {lab=gnd}
-N 610 -650 1350 -650 {lab=vdd}
 N 990 -130 1190 -130 {lab=gnd}
 N 1250 -370 1290 -370 {lab=y1}
-N 1290 -460 1290 -370 {lab=y1}
-N 1190 -390 1490 -390 {lab=y2}
-N 1490 -460 1490 -390 {lab=y2}
+N 1370 -370 1430 -370 {lab=y}
+N 1370 -460 1430 -460 {lab=y_b}
+N 1190 -460 1290 -460 {lab=y2}
+N 1190 -460 1190 -390 {lab=y2}
 C {ipin.sym} 290 -320 0 0 {name=p7 lab=a4}
 C {iopin.sym} 110 -650 0 1 {name=p11 lab=vdd}
 C {iopin.sym} 110 -130 0 1 {name=p12 lab=gnd}
@@ -125,7 +104,7 @@ W=0.54
 L=0.15
 body=gnd
 nf=1
-mult=4
+mult=8
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -140,7 +119,7 @@ W=0.54
 L=0.15
 body=gnd
 nf=1
-mult=4
+mult=8
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -203,7 +182,7 @@ W=0.54
 L=0.15
 body=gnd
 nf=1
-mult=4
+mult=8
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -218,7 +197,7 @@ W=0.54
 L=0.15
 body=gnd
 nf=1
-mult=4
+mult=8
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -261,10 +240,10 @@ spiceprefix=X
 C {ipin.sym} 110 -210 0 0 {name=p5 lab=a2}
 C {ipin.sym} 880 -210 0 1 {name=p6 lab=a1}
 C {ipin.sym} 700 -320 0 1 {name=p8 lab=a3}
-C {opin.sym} 1630 -390 0 0 {name=p9 lab=y_b}
+C {opin.sym} 1430 -460 0 0 {name=p9 lab=y_b}
 C {lab_wire.sym} 650 -530 0 0 {name=p10 sig_type=std_logic lab=z2}
 C {sky130_fd_pr/nfet3_01v8.sym} 970 -320 0 0 {name=M15
-W=0.36
+W=0.54
 L=0.15
 body=gnd
 nf=1
@@ -275,11 +254,11 @@ as="'int((nf+2)/2) * W/nf * 0.29'"
 ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
 nrd="'0.29 / W'" nrs="'0.29 / W'"
 sa=0 sb=0 sd=0
-model=special_nfet_01v8
+model=nfet_01v8
 spiceprefix=X
 }
 C {sky130_fd_pr/nfet3_01v8.sym} 1210 -320 0 1 {name=M17
-W=0.36
+W=0.54
 L=0.15
 body=gnd
 nf=1
@@ -290,66 +269,9 @@ as="'int((nf+2)/2) * W/nf * 0.29'"
 ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
 nrd="'0.29 / W'" nrs="'0.29 / W'"
 sa=0 sb=0 sd=0
-model=special_nfet_01v8
-spiceprefix=X
-}
-C {sky130_fd_pr/nfet3_01v8.sym} 1330 -320 0 0 {name=M23
-W=0.45
-L=0.15
-body=gnd
-nf=1
-mult=2
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
 model=nfet_01v8
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8.sym} 1330 -460 0 0 {name=M24
-W=1.08
-L=0.15
-body=vdd
-nf=1
-mult=3
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_01v8
-spiceprefix=X
-}
-C {sky130_fd_pr/nfet3_01v8.sym} 1530 -320 0 0 {name=M12
-W=0.45
-L=0.15
-body=gnd
-nf=1
-mult=2
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
-C {sky130_fd_pr/pfet3_01v8.sym} 1530 -460 0 0 {name=M14
-W=1.08
-L=0.15
-body=vdd
-nf=1
-mult=3
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=pfet_01v8
-spiceprefix=X
-}
+C {sky130_efx_lvdig__clkinv_2.sym} 1330 -370 0 0 {name=x1 VGND=gnd VNB=gnd VPB=vdd VPWR=vdd }
+C {sky130_efx_lvdig__clkinv_2.sym} 1330 -460 0 0 {name=x2 VGND=gnd VNB=gnd VPB=vdd VPWR=vdd }
+C {sky130_efx_lvdig__decap20.sym} 1000 -700 0 0 {name=x3[8:0] VGND=gnd VNB=gnd VPB=vdd VPWR=vdd }

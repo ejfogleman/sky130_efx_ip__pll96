@@ -1,0 +1,140 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796404685
+<< pwell >>
+rect -72 -36 936 144
+<< nmos >>
+rect 39 0 69 108
+rect 147 0 177 108
+rect 255 0 285 108
+rect 363 0 393 108
+rect 471 0 501 108
+rect 579 0 609 108
+rect 687 0 717 108
+rect 795 0 825 108
+<< ndiff >>
+rect -36 72 39 108
+rect -36 36 -17 72
+rect 17 36 39 72
+rect -36 0 39 36
+rect 69 72 147 108
+rect 69 36 91 72
+rect 125 36 147 72
+rect 69 0 147 36
+rect 177 72 255 108
+rect 177 36 199 72
+rect 233 36 255 72
+rect 177 0 255 36
+rect 285 72 363 108
+rect 285 36 307 72
+rect 341 36 363 72
+rect 285 0 363 36
+rect 393 72 471 108
+rect 393 36 415 72
+rect 449 36 471 72
+rect 393 0 471 36
+rect 501 72 579 108
+rect 501 36 523 72
+rect 557 36 579 72
+rect 501 0 579 36
+rect 609 72 687 108
+rect 609 36 631 72
+rect 665 36 687 72
+rect 609 0 687 36
+rect 717 72 795 108
+rect 717 36 739 72
+rect 773 36 795 72
+rect 717 0 795 36
+rect 825 72 900 108
+rect 825 36 847 72
+rect 881 36 900 72
+rect 825 0 900 36
+<< ndiffc >>
+rect -17 36 17 72
+rect 91 36 125 72
+rect 199 36 233 72
+rect 307 36 341 72
+rect 415 36 449 72
+rect 523 36 557 72
+rect 631 36 665 72
+rect 739 36 773 72
+rect 847 36 881 72
+<< poly >>
+rect 39 108 69 144
+rect 147 108 177 144
+rect 255 108 285 144
+rect 363 108 393 144
+rect 471 108 501 144
+rect 579 108 609 144
+rect 687 108 717 144
+rect 795 108 825 144
+rect 39 -36 69 0
+rect 147 -36 177 0
+rect 255 -36 285 0
+rect 363 -36 393 0
+rect 471 -36 501 0
+rect 579 -36 609 0
+rect 687 -36 717 0
+rect 795 -36 825 0
+<< locali >>
+rect -36 72 36 108
+rect -36 36 -17 72
+rect 17 36 36 72
+rect -36 0 36 36
+rect 72 72 144 108
+rect 72 36 91 72
+rect 125 36 144 72
+rect 72 0 144 36
+rect 180 72 252 108
+rect 180 36 199 72
+rect 233 36 252 72
+rect 180 0 252 36
+rect 288 72 360 108
+rect 288 36 307 72
+rect 341 36 360 72
+rect 288 0 360 36
+rect 396 72 468 108
+rect 396 36 415 72
+rect 449 36 468 72
+rect 396 0 468 36
+rect 504 72 576 108
+rect 504 36 523 72
+rect 557 36 576 72
+rect 504 0 576 36
+rect 612 72 684 108
+rect 612 36 631 72
+rect 665 36 684 72
+rect 612 0 684 36
+rect 720 72 792 108
+rect 720 36 739 72
+rect 773 36 792 72
+rect 720 0 792 36
+rect 828 72 900 108
+rect 828 36 847 72
+rect 881 36 900 72
+rect 828 0 900 36
+<< labels >>
+rlabel locali 0 18 0 18 0 S0
+port 1 nsew
+rlabel locali 108 18 108 18 0 D0
+port 2 nsew
+rlabel locali 216 18 216 18 0 S1
+port 3 nsew
+rlabel locali 324 18 324 18 0 D1
+port 4 nsew
+rlabel locali 432 18 432 18 0 S2
+port 5 nsew
+rlabel locali 540 18 540 18 0 D2
+port 6 nsew
+rlabel locali 648 18 648 18 0 S3
+port 7 nsew
+rlabel locali 756 18 756 18 0 D3
+port 8 nsew
+rlabel locali 864 18 864 18 0 S4
+port 9 nsew
+<< properties >>
+string gencell nmos
+string library efx
+string parameters n 3 fingers 8 length 0.15 butted 0 ltap 0 rtap 0 vt std tgate 0 bgate 0
+<< end >>

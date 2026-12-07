@@ -13,7 +13,7 @@ N 1390 -540 1400 -540 {
 lab=vdd_vco}
 N 2150 -430 2190 -430 {
 lab=vdd_div}
-N 1700 -620 1720 -620 {
+N 1700 -620 2190 -620 {
 lab=vdd_div}
 N 1050 -370 1070 -370 {
 lab=gnd_ref}
@@ -50,9 +50,7 @@ lab=clk_divf}
 N -90 -500 -50 -500 {
 lab=clk}
 N 1700 -540 1720 -540 {
-lab=vdd_div}
-N 1720 -620 1720 -540 {
-lab=vdd_div}
+lab=vdd_vco}
 N 1790 -510 1790 -330 {
 lab=vco_outp}
 N 1700 -510 1790 -510 {
@@ -70,8 +68,6 @@ lab=vdd_ref}
 N 2150 -580 2190 -580 {
 lab=vdd_div}
 N 2190 -580 2190 -430 {
-lab=vdd_div}
-N 1720 -620 2190 -620 {
 lab=vdd_div}
 N 2150 -520 2170 -520 {
 lab=gnd_div}
@@ -95,7 +91,7 @@ N 310 -490 310 -140 {
 lab=clk_divf}
 N 650 -620 650 -550 {
 lab=vdd_ref}
-N 1390 -660 1390 -540 {
+N 1390 -570 1390 -540 {
 lab=vdd_vco}
 N 1360 -600 1370 -600 {
 lab=gnd_vco}
@@ -223,6 +219,10 @@ N 1350 -420 1350 -230 {lab=vco_en}
 N 1270 -230 1350 -230 {lab=vco_en}
 N 1270 -400 1370 -400 {lab=gnd_vco}
 N 1700 -490 1800 -490 {lab=vco_outn}
+N 1390 -570 1720 -570 {lab=vdd_vco}
+N 1390 -660 1390 -570 {
+lab=vdd_vco}
+N 1720 -570 1720 -540 {lab=vdd_vco}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
 C {efx_pll96_lpf.sym} 1250 -630 0 0 {name=xlpf}
 C {efx_pll96_pfd.sym} 480 -500 0 0 {name=xpfd}

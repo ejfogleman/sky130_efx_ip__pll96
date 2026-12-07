@@ -1,44 +1,40 @@
 magic
 tech sky130A
-magscale 1 2
-timestamp 1796182204
+timestamp 1796582756
 << error_p >>
-rect -10080 21168 -468 21350
-rect -10080 20880 -468 21062
-rect -15194 8424 -15156 8532
-rect -14940 8136 -14902 8424
-rect 1690 -828 1692 -574
-rect 1944 -972 1946 -828
-rect 3667 -1836 3672 -1764
+rect -5040 10584 -234 10675
+rect -5040 10440 -234 10531
+rect -7597 4212 -7578 4266
+rect -7470 4068 -7451 4212
 << error_s >>
-rect -468 21168 144 21350
-rect -468 20880 144 21062
+rect -234 10584 72 10675
+rect -234 10440 72 10531
 use efx_pll96_chp  efx_pll96_chp_0
 timestamp 1796126266
-transform 1 0 -7596 0 1 19224
-box -2124 0 7740 2160
+transform 1 0 -3798 0 1 9612
+box -1062 0 3870 1080
 use efx_pll96_div_f  efx_pll96_div_f_0
 timestamp 1796146255
-transform 1 0 -9792 0 1 -4932
-box 0 -108 10260 2628
+transform 1 0 -4896 0 1 -2736
+box 0 -54 5130 1314
 use efx_pll96_div_r  efx_pll96_div_r_0
 timestamp 1796146248
-transform 1 0 828 0 1 19404
-box -36 -108 6012 1332
+transform 1 0 414 0 1 9702
+box -18 -54 3006 666
 use efx_pll96_lpf  efx_pll96_lpf_0
 timestamp 1796132660
-transform 1 0 -9792 0 1 6012
-box -5580 -1296 14472 12888
+transform 1 0 -4896 0 1 3006
+box -2790 -648 7236 6444
 use efx_pll96_outbuf  efx_pll96_outbuf_0
 timestamp 1796162546
-transform 1 0 1404 0 1 -4860
-box -36 -108 4716 1332
+transform 1 0 216 0 1 -2736
+box -18 -54 2358 666
 use efx_pll96_pfd  efx_pll96_pfd_0
 timestamp 1796159862
-transform 1 0 828 0 1 20700
-box -36 -108 5148 2628
+transform 1 0 414 0 1 10350
+box -18 -54 2574 1314
 use efx_pll96_vco  efx_pll96_vco_0
-timestamp 1796132634
-transform 1 0 -6948 0 1 -1944
-box -2844 -144 10620 5976
+timestamp 1796582756
+transform 1 0 -3474 0 1 -972
+box -1422 -414 5310 2988
 << end >>
