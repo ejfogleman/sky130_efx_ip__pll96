@@ -253,19 +253,19 @@ C {bus_connect_nolab.sym} 580 -1220 0 1 {name=r8}
 C {copyright.sym} 0 10 0 0 {name=s1 place=header value="* Copyright (c) Eric Fogleman 2025 
 * SPDX-License-Identifier: Apache-2.0"}
 C {opin.sym} 320 -540 0 1 {name=p18 lab=vc2}
-C {sky130_fd_pr/pfet3_01v8.sym} 460 -590 0 0 {name=M3
+C {sky130_fd_pr/pfet3_01v8_hvt.sym} 460 -590 0 0 {name=M3
 W=1.08
 L=0.15
 body=vdd
 nf=1
-mult=9
+mult=18
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
 as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
 ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
 nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
 sa=0 sb=0 sd=0
-model=pfet_01v8
+model=pfet_01v8_hvt
 spiceprefix=X
 }
 C {sky130_fd_pr/nfet3_01v8_lvt.sym} 1080 -590 0 1 {name=M6
@@ -284,19 +284,19 @@ model=nfet_01v8_lvt
 spiceprefix=X
 }
 C {lab_pin.sym} 1140 -640 0 1 {name=p3 sig_type=std_logic lab=csc_bb}
-C {sky130_fd_pr/pfet3_01v8.sym} 860 -590 0 0 {name=M7
+C {sky130_fd_pr/pfet3_01v8_hvt.sym} 860 -590 0 0 {name=M7
 W=1.08
 L=0.15
 body=vdd
 nf=1
-mult=1
+mult=2
 ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
 pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
 as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
 ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
 nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
 sa=0 sb=0 sd=0
-model=pfet_01v8
+model=pfet_01v8_hvt
 spiceprefix=X
 }
 C {lab_pin.sym} 1140 -540 0 1 {name=p4 sig_type=std_logic lab=csc_b}
@@ -315,21 +315,6 @@ sa=0 sb=0 sd=0
 model=nfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8.sym} 610 -220 0 0 {name=M8
-W=1.08
-L=0.15
-body=vdd
-nf=1
-mult=9
-ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
-pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
-as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
-ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
-nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
-sa=0 sb=0 sd=0
-model=pfet_01v8
-spiceprefix=X
-}
 C {sky130_fd_pr/nfet3_01v8_lvt.sym} 830 -360 0 1 {name=M4
 W=0.63
 L=0.15
@@ -343,21 +328,6 @@ ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
 nrd="'0.29 / W'" nrs="'0.29 / W'"
 sa=0 sb=0 sd=0
 model=nfet_01v8_lvt
-spiceprefix=X
-}
-C {sky130_fd_pr/pfet3_01v8.sym} 610 -360 0 0 {name=M5
-W=1.08
-L=0.15
-body=vdd
-nf=1
-mult=9
-ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
-pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
-as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
-ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
-nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
-sa=0 sb=0 sd=0
-model=pfet_01v8
 spiceprefix=X
 }
 C {lab_pin.sym} 570 -360 0 0 {name=p6 sig_type=std_logic lab=rsc_b[0]}
@@ -460,3 +430,33 @@ L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
+C {sky130_fd_pr/pfet3_01v8_hvt.sym} 610 -360 0 0 {name=M5
+W=1.08
+L=0.15
+body=vdd
+nf=1
+mult=18
+ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
+pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
+as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
+ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
+nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
+sa=0 sb=0 sd=0
+model=pfet_01v8_hvt
+spiceprefix=X
+}
+C {sky130_fd_pr/pfet3_01v8_hvt.sym} 610 -220 0 0 {name=M8
+W=1.08
+L=0.15
+body=vdd
+nf=1
+mult=18
+ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
+pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
+as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
+ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
+nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
+sa=0 sb=0 sd=0
+model=pfet_01v8_hvt
+spiceprefix=X
+}
