@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796613451
+timestamp 1796856681
 << locali >>
 rect 5076 306 5148 324
 rect 2232 270 2304 288
@@ -102,11 +102,11 @@ rect 4752 216 4762 288
 rect 1898 211 1990 216
 rect 4670 211 4762 216
 use efx_pll96_vco_ls4_lch  efx_pll96_vco_ls4_lch_0
-timestamp 1796508944
+timestamp 1796856681
 transform 1 0 0 0 1 0
 box -36 -72 2628 720
 use efx_pll96_vco_ls4_lch  efx_pll96_vco_ls4_lch_1
-timestamp 1796508944
+timestamp 1796856681
 transform 1 0 2448 0 1 0
 box -36 -72 2628 720
 use sky130_efx_lvdig__clkinv_2  sky130_efx_lvdig__clkinv_2_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
@@ -153,11 +153,11 @@ use sky130_efx_lvdig__decap20  sky130_efx_lvdig__decap20_8
 timestamp 1794265330
 transform -1 0 -4896 0 1 36
 box 0 -108 720 684
-use sky130_efx_lvdig__filler4  sky130_efx_lvdig__filler4_0 ../dependencies/sky130_efx_ip__lvdig/mag
+use sky130_efx_lvdig__filler4__0  sky130_efx_lvdig__filler4_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
 timestamp 1794266170
 transform 1 0 -5904 0 1 36
 box -36 -108 180 684
-use sky130_efx_lvdig__filler4  sky130_efx_lvdig__filler4_1
+use sky130_efx_lvdig__filler4__0  sky130_efx_lvdig__filler4_1
 timestamp 1794266170
 transform 1 0 -6048 0 1 36
 box -36 -108 180 684

@@ -59,7 +59,7 @@ The reference, VCO and divider circuits use separate supply/ground pairs (`vdd_r
 | gnd_vco | io | vco domain gnd |
 | vdd_div | io | divider domain supply, 1.8 V+/-5%, 60 uA (extracted sim: 58-63 uA) |
 | gnd_div | io | divider domain gnd |
-| ibnp_1u | io | 1 uA bias current input (from nmos output to pmos diode) |
+| ibpn_2u | io | 2 uA bias current input (sourced by a pmos mirror output into the nmos diode of the charge-pump bias cell) |
 | clk | i | ref clock input (4--16 MHz) |
 | divr_en | i | input divider enable (assert high to enable ref clock) |
 | divr_r[1:0] | i | input divide ratio |
@@ -82,7 +82,7 @@ Connections on the Chipalooza harness chip, within the resources each project ma
 | 1.8-V digital supply and ground | yes | 1 supply, ground | `vdd_div` (feedback divider and clock outputs); `gnd_ref`, `gnd_vco`, `gnd_div` |
 | 3.3-V analog supply | yes | 0 | not used |
 | Bandgap-referenced bias voltage | 1 | 0 | not used |
-| Bandgap-referenced current sources | 2 | 1 | `ibnp_1u`: 1 uA, sunk by the harness source (NMOS output) from the PMOS diode in the charge pump |
+| Bandgap-referenced current sources | 2 | 1 | `ibpn_2u`: 2 uA, sourced by the harness (PMOS mirror output) into the NMOS diode of the charge-pump bias cell (`chp_bias`) |
 | Digital controls (inputs) | 24 | 21 | `clk`, `divr_en`, `divr_r[1:0]`, `chp_en`, `chp_b[2:0]`, `lpf_csc`, `lpf_rsc[1:0]`, `vco_en`, `vco_tst[2:0]`, `divf_c[4:0]`, and `clk_sel` for the output multiplexer |
 | Digital test signals (outputs) | 12 | 0 | not used |
 | Shared analog lines | 4 | 0 | not used |
@@ -122,13 +122,13 @@ With the loop open, stepping `vc` through these levels and measuring `clk_out` g
 | F_ref | F_out | N | divr | divf_c[4:0] | lpf_csc | lpf_rsc[1:0] | chp_b[2:0] | divr_en | chp_en | vco_en | vco_tst[2:0] |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | *off* | *off* | xx | x | xxxxx | x | xx | xxx | 0 | 0 | 0 | 000 |
-| 4M | 96M | 24 | 00 | 10111 | 1 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 5M | 100M | 20 | 00 | 10011 | 1 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 6M | 96M | 16 | 00 | 01111 | 1 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 8M | 96M | 12 | 00 | 01011 | 0 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 10M | 100M | 10 | 00 | 01001 | 0 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 12M | 96M | 8 | 00 | 00111 | 0 | 00 | 101 | 1 | 1 | 1 | 000 |
-| 16M | 96M | 6 | 00 | 00101 | 0 | 01 | 100 | 1 | 1 | 1 | 000 |
+| 4M | 96M | 24 | 00 | 10111 | 1 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 5M | 100M | 20 | 00 | 10011 | 1 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 6M | 96M | 16 | 00 | 01111 | 1 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 8M | 96M | 12 | 00 | 01011 | 0 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 10M | 100M | 10 | 00 | 01001 | 0 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 12M | 96M | 8 | 00 | 00111 | 0 | 00 | 001 | 1 | 1 | 1 | 000 |
+| 16M | 96M | 6 | 00 | 00101 | 0 | 01 | 011 | 1 | 1 | 1 | 000 |
 
 
 # Test Plan

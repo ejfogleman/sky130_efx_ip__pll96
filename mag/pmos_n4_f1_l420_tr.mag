@@ -1,0 +1,55 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796913913
+<< nwell >>
+rect -72 -36 396 180
+<< pmos >>
+rect 48 0 132 144
+<< pdiff >>
+rect -36 108 48 144
+rect -36 36 -17 108
+rect 17 36 48 108
+rect -36 0 48 36
+rect 132 108 216 144
+rect 132 36 163 108
+rect 197 36 216 108
+rect 132 0 216 36
+<< pdiffc >>
+rect -17 36 17 108
+rect 163 36 197 108
+<< nsubdiff >>
+rect 288 108 360 144
+rect 288 36 307 108
+rect 341 36 360 108
+rect 288 0 360 36
+<< nsubdiffcont >>
+rect 307 36 341 108
+<< poly >>
+rect 48 144 132 180
+rect 48 -36 132 0
+<< locali >>
+rect -36 108 36 144
+rect -36 36 -17 108
+rect 17 36 36 108
+rect -36 0 36 36
+rect 144 108 216 144
+rect 144 36 163 108
+rect 197 36 216 108
+rect 144 0 216 36
+rect 288 108 360 144
+rect 288 36 307 108
+rect 341 36 360 108
+rect 288 0 360 36
+<< labels >>
+rlabel locali 0 18 0 18 0 S0
+port 1 nsew
+rlabel locali 180 18 180 18 0 D0
+port 2 nsew
+rlabel locali 324 18 324 18 0 B
+port 3 nsew
+<< properties >>
+string gencell pmos
+string library efx
+string parameters n 4 fingers 1 length 0.42 butted 0 ltap 0 rtap 1 vt std tgate 0 bgate 0
+<< end >>

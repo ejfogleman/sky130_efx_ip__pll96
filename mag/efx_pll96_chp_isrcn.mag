@@ -1,0 +1,39 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796944856
+<< poly >>
+rect 108 269 324 288
+rect 108 235 127 269
+rect 305 235 324 269
+rect 108 216 324 235
+<< polycont >>
+rect 127 235 305 269
+<< locali >>
+rect 108 270 324 288
+rect 108 234 126 270
+rect 306 234 324 270
+rect 108 216 324 234
+rect -144 144 -72 180
+rect 0 144 72 180
+rect -144 -36 -72 72
+rect 360 -36 432 72
+rect 504 -36 576 72
+rect -180 -108 612 -36
+<< viali >>
+rect 126 269 306 270
+rect 126 235 127 269
+rect 127 235 305 269
+rect 305 235 306 269
+rect 126 234 306 235
+<< metal1 >>
+rect 108 270 324 288
+rect 108 234 126 270
+rect 306 234 324 270
+rect 108 216 324 234
+rect -180 -144 612 0
+use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_0
+timestamp 1796857663
+transform 1 0 36 0 1 36
+box -216 -36 576 180
+<< end >>

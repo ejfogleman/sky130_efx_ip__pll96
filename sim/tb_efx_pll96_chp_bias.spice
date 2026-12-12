@@ -1,0 +1,249 @@
+** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/tb_efx_pll96_chp_bias.sch
+
+* Copyright (c) Eric Fogleman 2026
+* SPDX-License-Identifier: Apache-2.0
+
+**.subckt tb_efx_pll96_chp_bias
+V_VDD vdd GND {VDD}
+V_EN en GND {VEN}
+V_B2 b[2] GND {VB2}
+V_B1 b[1] GND {VB1}
+V_B0 b[0] GND {VB0}
+x_en vdd en en_bb en_b GND efx_pll96_dbuf
+x_b[2] vdd b[2] b_bb[2] b_b[2] GND efx_pll96_dbuf
+x_b[1] vdd b[1] b_bb[1] b_b[1] GND efx_pll96_dbuf
+x_b[0] vdd b[0] b_bb[0] b_b[0] GND efx_pll96_dbuf
+xbias ibnpc ibpn_2u b_bb[2] b_b[0] en_bb b_b[2] b_bb[0] en_b b_bb[1] b_b[1] ibnp GND efx_pll96_chp_bias
+I_REF vdd ibpn_2u {IREF}
+V_TAP vtap GND {VTAP}
+V_NP vtap ibnp 0
+V_NPC vtap ibnpc 0
+**** begin user architecture code
+
+* efx_pll96_chp_bias test
+.lib ~/.ciel/sky130A/libs.tech/combined/sky130.lib.spice tt
+.option temp=27
+.param VDD=1.8
+.param IREF=2u
+.param VTAP=1.8
+.param VEN=1.8
+.param VB2=0
+.param VB1=0
+.param VB0=0
+
+
+
+* lvdig standard cells (layout-extracted, C parasitics; symbols are primitives)
+.include /home/ejf/Projects/sky130_efx_ip__pll96/dependencies/sky130_efx_ip__lvdig/spice/sky130_efx_lvdig_c.spice
+
+
+* default reltol=1e-3 vntol=1e-6 abstol=1e-12
+.options reltol=1e-4 vntol=1e-7 abstol=1e-13
+.control
+  set numdgt=4
+  shell rm -f tb_efx_pll96_chp_bias.raw
+  set appendwrite
+  echo CHPB columns: en b2b1b0 iexp (ibnp, ibnpc = iexp/2), i(ibnp) and i(ibnpc) at vtap=1.8/0.9/0.45 V, max err over sweep (en=1) or max abs I (en=0), v(ibpn_2u) at 1.8 V
+  foreach en 1 0
+    let vset = $en * 1.8
+    alter v_en dc = $&vset
+    foreach b2 0 1
+      let vset = $b2 * 1.8
+      alter v_b2 dc = $&vset
+      foreach b1 0 1
+        let vset = $b1 * 1.8
+        alter v_b1 dc = $&vset
+        foreach b0 0 1
+          let vset = $b0 * 1.8
+          alter v_b0 dc = $&vset
+          dc v_tap 1.8 0.45 -0.01
+          let inp = i(v_np)
+          let inpc = i(v_npc)
+          let nl = length(inp) - 1
+          let inp_hi = inp[0]
+          let inp_mid = inp[90]
+          let inp_lo = inp[nl]
+          let inpc_hi = inpc[0]
+          let inpc_mid = inpc[90]
+          let inpc_lo = inpc[nl]
+          let vin = v(ibpn_2u)[0]
+          if $en = 1
+            let iexp = 2u * (2 + $b1) / (1 + $b0 + $b2)
+            let enp = vecmax(abs(inp / iexp - 1))
+            let enpc = vecmax(abs(inpc / (iexp / 2) - 1))
+            echo CHPB en=1 b=$b2$b1$b0 iexp=$&iexp ibnp=$&inp_hi/$&inp_mid/$&inp_lo ibnpc=$&inpc_hi/$&inpc_mid/$&inpc_lo maxerr=$&enp/$&enpc vin=$&vin
+          else
+            let anp = vecmax(abs(inp))
+            let anpc = vecmax(abs(inpc))
+            let aoff = vecmax(abs(inp) + abs(inpc))
+            if aoff < 1n
+              echo CHPB en=0 b=$b2$b1$b0 ibnp=$&inp_hi/$&inp_mid/$&inp_lo ibnpc=$&inpc_hi/$&inpc_mid/$&inpc_lo maxabs=$&anp/$&anpc vin=$&vin OFF pass
+            else
+              echo CHPB en=0 b=$b2$b1$b0 ibnp=$&inp_hi/$&inp_mid/$&inp_lo ibnpc=$&inpc_hi/$&inpc_mid/$&inpc_lo maxabs=$&anp/$&anpc vin=$&vin OFF fail
+            end
+          end
+          write tb_efx_pll96_chp_bias.raw all
+        end
+      end
+    end
+  end
+.endc
+.end
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  efx_pll96_dbuf.sym # of pins=5
+** sym_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_dbuf.sym
+** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_dbuf.sch
+.subckt efx_pll96_dbuf vdd a y y_b gnd
+*.ipin a
+*.iopin vdd
+*.iopin gnd
+*.opin y
+*.opin y_b
+**** begin user architecture code
+
+* Copyright (c) Eric Fogleman 2025
+* SPDX-License-Identifier: Apache-2.0
+
+**** end user architecture code
+x1 a y_b gnd gnd vdd vdd sky130_efx_lvdig__inv_1
+x2 y_b y gnd gnd vdd vdd sky130_efx_lvdig__inv_1
+.ends
+
+
+* expanding   symbol:  efx_pll96_chp_bias.sym # of pins=12
+** sym_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_chp_bias.sym
+** sch_path: /home/ejf/Projects/sky130_efx_ip__pll96/xschem/efx_pll96_chp_bias.sch
+.subckt efx_pll96_chp_bias ibnpc ibpn_2u b[2] b_b[0] en b_b[2] b[0] en_b b[1] b_b[1] ibnp gnd
+*.iopin gnd
+*.iopin ibpn_2u
+*.iopin ibnp
+*.ipin b[0]
+*.ipin b_b[0]
+*.ipin b[2]
+*.ipin b_b[2]
+*.ipin en
+*.ipin en_b
+*.ipin b[1]
+*.ipin b_b[1]
+*.iopin ibnpc
+**** begin user architecture code
+
+* Copyright (c) Eric Fogleman 2026
+* SPDX-License-Identifier: Apache-2.0
+
+**** end user architecture code
+XMN1[1] ibpn_2u net1 mn1s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN1[0] ibpn_2u net1 mn1s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN1T[1] mn1s[1] net1 mn1ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN1T[0] mn1s[0] net1 mn1ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2[1] ibpn_2u net2 mn2s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2[0] ibpn_2u net2 mn2s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2T[1] mn2s[1] net2 mn2ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2T[0] mn2s[0] net2 mn2ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3[1] ibpn_2u net3 mn3s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3[0] ibpn_2u net3 mn3s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3T[1] mn3s[1] net3 mn3ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3T[0] mn3s[0] net3 mn3ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4[3] ibnp net3 mn4s[3] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4[2] ibnp net3 mn4s[2] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4[1] ibnp net3 mn4s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4[0] ibnp net3 mn4s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T[3] mn4s[3] net3 mn4ts[3] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T[2] mn4s[2] net3 mn4ts[2] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T[1] mn4s[1] net3 mn4ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T[0] mn4s[0] net3 mn4ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5[1] ibnpc net3 mn5s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5[0] ibnpc net3 mn5s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5T[1] mn5s[1] net3 mn5ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5T[0] mn5s[0] net3 mn5ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6[1] ibnp net4 mn6s[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6[0] ibnp net4 mn6s[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6T[1] mn6s[1] net4 mn6ts[1] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6T[0] mn6s[0] net4 mn6ts[0] gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN21 ibpn_2u b[0] net1 gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN22 net1 b_b[0] gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN31 gnd b_b[1] net4 gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN30 net4 b[1] net3 gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN20 ibpn_2u en_b gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN7 ibnpc net4 net5 gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN7T net5 net4 net6 gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN23 ibpn_2u b[2] net2 gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN24 net2 b_b[2] gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN25 ibpn_2u en net3 gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN26 net3 en_b gnd gnd sky130_fd_pr__nfet_01v8 L=0.15 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN1T2[1] mn1ts[1] net1 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN1T2[0] mn1ts[0] net1 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2T2[1] mn2ts[1] net2 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN2T2[0] mn2ts[0] net2 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3T2[1] mn3ts[1] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN3T2[0] mn3ts[0] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T2[3] mn4ts[3] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T2[2] mn4ts[2] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T2[1] mn4ts[1] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN4T2[0] mn4ts[0] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5T2[1] mn5ts[1] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN5T2[0] mn5ts[0] net3 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6T2[1] mn6ts[1] net4 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN6T2[0] mn6ts[0] net4 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+XMN7T2 net6 net4 gnd gnd sky130_fd_pr__nfet_01v8 L=1.44 W=0.72 nf=1 ad='int((nf+1)/2) * W/nf * 0.29' as='int((nf+2)/2) * W/nf * 0.29'
++ pd='2*int((nf+1)/2) * (W/nf + 0.29)' ps='2*int((nf+2)/2) * (W/nf + 0.29)' nrd='0.29 / W' nrs='0.29 / W' sa=0 sb=0 sd=0 mult=1 m=1
+.ends
+
+.GLOBAL GND
+.end

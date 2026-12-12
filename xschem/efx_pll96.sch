@@ -187,8 +187,6 @@ N 180 -320 270 -320 {
 lab=gnd_ref}
 N 270 -480 270 -320 {
 lab=gnd_ref}
-N 900 -340 900 -280 {
-lab=ibnp_1u}
 N 660 -450 750 -450 {
 lab=chp_b[2]}
 N 660 -450 660 -300 {
@@ -223,6 +221,8 @@ N 1390 -570 1720 -570 {lab=vdd_vco}
 N 1390 -660 1390 -570 {
 lab=vdd_vco}
 N 1720 -570 1720 -540 {lab=vdd_vco}
+N 800 -710 820 -710 {lab=ibpn_1u}
+N 820 -710 820 -560 {lab=ibpn_1u}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
 C {efx_pll96_lpf.sym} 1250 -630 0 0 {name=xlpf}
 C {efx_pll96_pfd.sym} 480 -500 0 0 {name=xpfd}
@@ -232,7 +232,7 @@ C {iopin.sym} 180 -620 0 1 {name=p1 lab=vdd_ref}
 C {iopin.sym} 1290 -710 0 1 {name=p2 lab=vdd_vco}
 C {iopin.sym} 1700 -620 0 1 {name=p3 lab=vdd_div}
 C {iopin.sym} 180 -320 0 1 {name=p4 lab=gnd_ref}
-C {iopin.sym} 900 -280 0 1 {name=p5 lab=ibnp_1u}
+C {iopin.sym} 800 -710 0 1 {name=p5 lab=ibpn_2u}
 C {ipin.sym} -90 -500 0 0 {name=p6 lab=clk}
 C {lab_wire.sym} 1770 -510 0 0 {name=p8 sig_type=std_logic lab=vco_outp
 }

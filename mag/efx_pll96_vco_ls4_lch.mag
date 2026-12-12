@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796508944
+timestamp 1796856681
 << nwell >>
 rect 108 576 2448 720
 rect 108 360 1728 576
@@ -408,8 +408,8 @@ rect 2285 -17 2323 17
 rect 2357 -17 2395 17
 rect 2429 -17 2448 17
 rect 108 -72 2448 -17
-use nmos_n3_f1_l150  nmos_n3_f1_l150_0
-timestamp 1794002909
+use nmos_n3_f1_l150  nmos_n3_f1_l150_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+timestamp 1796856681
 transform 1 0 2160 0 1 72
 box -72 -36 180 144
 use nmos_n3_f8_l150  nmos_n3_f8_l150_1

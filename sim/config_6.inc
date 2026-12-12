@@ -14,7 +14,7 @@
 * 
 .param VCPB0=1.8
 .param VCPB1=0
-.param VCPB2=1.8
+.param VCPB2=0
 .param VCSC=1.8
 .param VRSC0=0
 .param VRSC1=0

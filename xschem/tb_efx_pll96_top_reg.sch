@@ -83,8 +83,10 @@ N 820 -670 930 -670 {
 lab=clk_out_div2}
 N 800 -670 820 -670 {
 lab=clk_out_div2}
-N 650 -470 650 -440 {
-lab=ibnp_1u}
+N 590 -1020 590 -980 {lab=ibpn_2u}
+N 530 -1110 530 -1080 {lab=GND}
+N 530 -1110 590 -1110 {lab=GND}
+N 590 -1110 590 -1080 {lab=GND}
 N 460 -850 500 -850 {
 lab=chp_en}
 N 460 -670 500 -670 {
@@ -135,7 +137,7 @@ C {devices/code_shown.sym} 10 120 0 0 {name=s1 only_toplevel=false value="* PLL 
 .param T_EN_RF=100p
 .param CP=10f
 .param CLOAD=10f
-.param IB=1u
+.param IB=2u
 .param VDIVR_EN=1.8
 .param VCHP_EN=1.8
 .param VVCO_EN=1.8
@@ -168,7 +170,7 @@ C {devices/code_shown.sym} 860 120 0 0 {name=s2 only_toplevel=false value="* Run
 .csparam p_vc4 = \{VC4\}
 .control
    save i(v_vdd_ref) i(v_vdd_vco) i(v_vdd_div) 
-   save clk clk_out clk_out_div2 ibnp_1u
+   save clk clk_out clk_out_div2 ibpn_2u
    save xpll.qref xpll.qref_b xpll.qclk xpll.qclk_b xpll.vc xpll.vco_outp xpll.vco_outn
    save xpll.xvco.vhi xpll.clk_divf xpll.clk_ref
    save xpll.xvco.x0 xpll.xvco.x1 xpll.xvco.x2 xpll.xvco.x3 xpll.xvco.x4
@@ -265,8 +267,8 @@ C {lab_wire.sym} 460 -550 0 0 {name=p25 sig_type=std_logic lab=c2}
 C {lab_wire.sym} 460 -530 0 0 {name=p26 sig_type=std_logic lab=c1}
 C {lab_wire.sym} 460 -510 0 0 {name=p27 sig_type=std_logic lab=c0}
 C {lab_wire.sym} 930 -670 0 1 {name=p37 sig_type=std_logic lab=clk_out_div2}
-C {isource.sym} 650 -420 0 0 {name=I1 value=\{IB\}}
-C {lab_wire.sym} 650 -460 0 1 {name=p3 sig_type=std_logic lab=ibnp_1u}
+C {isource.sym} 590 -1050 0 0 {name=I1 value=\{IB\}}
+C {lab_wire.sym} 590 -1000 0 1 {name=p3 sig_type=std_logic lab=ibpn_2u}
 C {lab_wire.sym} 460 -910 0 0 {name=p39 sig_type=std_logic lab=r1}
 C {lab_wire.sym} 460 -890 0 0 {name=p41 sig_type=std_logic lab=r0}
 C {lab_wire.sym} 460 -930 0 0 {name=p42 sig_type=std_logic lab=divr_en}
@@ -302,7 +304,7 @@ C {lab_wire.sym} 910 -250 0 1 {name=p50 sig_type=std_logic lab=cpb2}
 C {lab_wire.sym} 990 -250 0 1 {name=p51 sig_type=std_logic lab=csc}
 C {parax_cap.sym} 820 -640 0 0 {name=C1 gnd=0 value=\{CLOAD\} m=1}
 C {parax_cap.sym} 900 -640 0 0 {name=C2 gnd=0 value=\{CLOAD\} m=1}
-C {gnd.sym} 650 -390 0 0 {name=l4 lab=GND}
+C {gnd.sym} 530 -1080 0 0 {name=l4 lab=GND}
 C {lab_wire.sym} 460 -850 0 0 {name=p36 sig_type=std_logic lab=chp_en}
 C {lab_wire.sym} 460 -670 0 0 {name=p52 sig_type=std_logic lab=tst2
 }

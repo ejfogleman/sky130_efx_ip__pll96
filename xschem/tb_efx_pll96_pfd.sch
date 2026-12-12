@@ -55,8 +55,10 @@ N -100 -580 -100 -560 {
 lab=vdd}
 N 770 -270 800 -270 {
 lab=b1}
-N 950 -180 950 -150 {
-lab=ibnp_1u}
+N 870 -440 870 -400 {lab=ibpn_2u}
+N 810 -530 810 -500 {lab=GND}
+N 810 -530 870 -530 {lab=GND}
+N 870 -530 870 -500 {lab=GND}
 N 200 -580 200 -560 {lab=b0}
 C {title_efx.sym} 190 0 0 0 {name=l1 author="ejfogleman"}
 C {vsource.sym} -100 -530 0 0 {name=V_VDD value=\{VDD\} savecurrent=true}
@@ -75,8 +77,8 @@ C {devices/code_shown.sym} 10 110 0 0 {name=s1 only_toplevel=false value="* ejf_
 .param TRF=300p
 .param CP=10f
 .param VC=0.8
-.param IB=1u
-.param VB2=1.8
+.param IB=2u
+.param VB2=0
 .param VB1=0
 .param VB0=1.8
 .param VEN=1.8
@@ -107,11 +109,11 @@ C {gnd.sym} 1100 -180 0 0 {name=l7 lab=GND}
 C {lab_wire.sym} 740 -390 0 1 {name=p6 sig_type=std_logic lab=vdd}
 C {lab_wire.sym} 1160 -370 0 1 {name=p7 sig_type=std_logic lab=vdd}
 C {lab_wire.sym} 320 -330 0 1 {name=p2 sig_type=std_logic lab=b}
-C {isource.sym} 950 -120 0 0 {name=I0 value=\{IB\}}
+C {isource.sym} 870 -470 0 0 {name=I0 value=\{IB\}}
 C {vsource.sym} 1310 -290 0 0 {name=V_VCP value=\{VC\} savecurrent=true}
 C {gnd.sym} 1310 -260 0 0 {name=l4 lab=GND}
 C {lab_wire.sym} 1160 -340 0 1 {name=p11 sig_type=std_logic lab=cp}
-C {lab_wire.sym} 950 -160 0 1 {name=p1 sig_type=std_logic lab=ibnp_1u}
+C {lab_wire.sym} 870 -420 0 1 {name=p1 sig_type=std_logic lab=ibpn_2u}
 C {lab_wire.sym} 710 -370 0 0 {name=p24 sig_type=std_logic lab=qref}
 C {lab_wire.sym} 710 -350 0 0 {name=p25 sig_type=std_logic lab=qref_b}
 C {lab_wire.sym} 710 -330 0 0 {name=p26 sig_type=std_logic lab=qclk}
@@ -125,7 +127,7 @@ C {lab_wire.sym} 100 -580 0 1 {name=p18 sig_type=std_logic lab=b1}
 C {vsource.sym} 400 -530 0 0 {name=V8 value=\{VEN\} savecurrent=true}
 C {gnd.sym} 400 -500 0 0 {name=l13 lab=GND}
 C {lab_wire.sym} 400 -580 0 1 {name=p20 sig_type=std_logic lab=en}
-C {gnd.sym} 950 -90 0 0 {name=l2 lab=GND}
+C {gnd.sym} 810 -500 0 0 {name=l2 lab=GND}
 C {lab_wire.sym} 770 -290 0 1 {name=p4 sig_type=std_logic lab=b2}
 C {lab_wire.sym} 770 -250 0 1 {name=p8 sig_type=std_logic lab=b0}
 C {lab_wire.sym} 770 -210 0 1 {name=p10 sig_type=std_logic lab=en}

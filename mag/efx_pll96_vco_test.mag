@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1795394730
+timestamp 1796856681
 << nwell >>
 rect -2736 2016 1332 2268
 rect -1836 1584 1332 2016
@@ -499,7 +499,7 @@ timestamp 1795394730
 transform 0 1 -1404 -1 0 1116
 box -108 -72 108 2736
 use sky130_efx_lvdig__buf_1  sky130_efx_lvdig__buf_1_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
-timestamp 1794021122
+timestamp 1796856681
 transform 1 0 -2736 0 1 180
 box 0 -108 504 684
 use sky130_efx_lvdig__decap20  sky130_efx_lvdig__decap20_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag

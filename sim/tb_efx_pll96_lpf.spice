@@ -197,12 +197,12 @@ XC31B net7 vdd sky130_fd_pr__cap_mim_m3_1 W=13.32 L=15.48 MF=1 m=1
 XC41B net7 vdd sky130_fd_pr__cap_mim_m3_2 W=13.32 L=15.48 MF=1 m=1
 XMPC1B vdd net7 vdd vdd sky130_fd_pr__pfet_01v8_lvt L=5.58 W=28.8 nf=2 ad=4.176 as=8.352 pd=29.38 ps=58.76 nrd=0.0100694444444444
 + nrs=0.0100694444444444 sa=0 sb=0 sd=0 mult=1 m=1
-XR1 vc net4 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
-XR2 net4 net2 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
-XR3 net2 net1 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
-XR4 net1 net3 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
-XR5 net3 net5 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
-XR6 net5 vc2 vdd sky130_fd_pr__res_high_po_0p69 L=12.96 mult=1 m=1
+XR1 vc net4 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
+XR2 net4 net2 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
+XR3 net2 net1 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
+XR4 net1 net3 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
+XR5 net3 net5 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
+XR6 net5 vc2 vdd sky130_fd_pr__res_high_po_0p69 L=15.3 mult=1 m=1
 .ends
 
 

@@ -17,7 +17,7 @@ C {devices/code_shown.sym} 10 90 0 0 {name=s1 only_toplevel=false value="*** efx
 .param T_RAMP=50n
 .param CP=10f
 .param CLOAD=100f
-.param IB=1u
+.param IB=2u
 .param VDIVR_EN=1.8
 .param VCHP_EN=1.8
 .param VVCO_EN=1.8

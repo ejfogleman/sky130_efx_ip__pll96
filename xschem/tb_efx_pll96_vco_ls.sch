@@ -15,7 +15,7 @@ C {lab_pin.sym} 60 -380 0 1 {name=p1 sig_type=std_logic lab=vdd}
 C {vsource.sym} 180 -300 0 0 {name=V_IN value="0 PULSE(0 \{VIN\} \{TD\} \{T_RF\} \{T_RF\} \{PW\} \{PER\})" savecurrent=false}
 C {gnd.sym} 180 -270 0 0 {name=l2 lab=GND}
 C {lab_pin.sym} 180 -380 0 1 {name=p2 sig_type=std_logic lab=in}
-C {efx_pll96_vco_ls2.sym} 510 -350 0 0 {name=x1}
+C {efx_pll96_vco_ls.sym} 510 -350 0 0 {name=x1}
 C {lab_pin.sym} 360 -350 0 0 {name=p3 sig_type=std_logic lab=in}
 C {lab_pin.sym} 660 -380 0 1 {name=p4 sig_type=std_logic lab=vdd}
 C {lab_pin.sym} 660 -320 0 1 {name=p5 sig_type=std_logic lab=GND}

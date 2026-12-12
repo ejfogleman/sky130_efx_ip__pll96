@@ -83,8 +83,6 @@ N 810 -660 920 -660 {
 lab=clk_out_div2}
 N 790 -660 810 -660 {
 lab=clk_out_div2}
-N 640 -460 640 -430 {
-lab=ibnp_1u}
 N 450 -840 490 -840 {
 lab=chp_en}
 N 450 -660 490 -660 {
@@ -119,6 +117,10 @@ N 450 -680 490 -680 {
 lab=vco_en}
 N 1300 -240 1300 -190 {
 lab=vco_en}
+N 580 -1010 580 -970 {lab=ibpn_2u}
+N 520 -1100 520 -1070 {lab=GND}
+N 520 -1100 580 -1100 {lab=GND}
+N 580 -1100 580 -1070 {lab=GND}
 C {title_efx.sym} 200 0 0 0 {name=l1 author="ejfogleman"}
 C {vsource.sym} 980 -800 0 0 {name=V_VDD_REF value="0 PWL(0 0 \{T_RAMP\} \{VDD\})" savecurrent=true}
 C {gnd.sym} 980 -770 0 0 {name=l10 lab=GND}
@@ -134,7 +136,7 @@ C {devices/code_shown.sym} 10 120 0 0 {name=s1 only_toplevel=false value="* PLL 
 .param T_RAMP=50n
 .param CP=10f
 .param CLOAD=10f
-.param IB=1u
+.param IB=2u
 .param VDIVR_EN=1.8
 .param VCHP_EN=1.8
 .param VVCO_EN=1.8
@@ -153,7 +155,7 @@ C {devices/code_shown.sym} 860 120 0 0 {name=s2 only_toplevel=false value="* Run
 *.options klu
 .control
    save i(v_vdd_ref) i(v_vdd_vco) i(v_vdd_div) 
-   save clk clk_out clk_out_div2 ibnp_1u
+   save clk clk_out clk_out_div2 ibpn_2u
    save xpll.qref xpll.qref_b xpll.qclk xpll.qclk_b xpll.vc xpll.vc2 xpll.vco_outp xpll.vco_outn
    save xpll.xvco.vhi xpll.clk_divf xpll.clk_ref
    save xpll.xvco.x0 xpll.xvco.x1 xpll.xvco.x2 xpll.xvco.x3 xpll.xvco.x4
@@ -210,8 +212,8 @@ C {lab_wire.sym} 450 -540 0 0 {name=p25 sig_type=std_logic lab=c2}
 C {lab_wire.sym} 450 -520 0 0 {name=p26 sig_type=std_logic lab=c1}
 C {lab_wire.sym} 450 -500 0 0 {name=p27 sig_type=std_logic lab=c0}
 C {lab_wire.sym} 920 -660 0 1 {name=p37 sig_type=std_logic lab=clk_out_div2}
-C {isource.sym} 640 -410 0 0 {name=I1 value=\{IB\}}
-C {lab_wire.sym} 640 -450 0 1 {name=p3 sig_type=std_logic lab=ibnp_1u}
+C {isource.sym} 580 -1040 0 0 {name=I1 value=\{IB\}}
+C {lab_wire.sym} 580 -990 0 1 {name=p3 sig_type=std_logic lab=ibpn_2u}
 C {lab_wire.sym} 450 -900 0 0 {name=p39 sig_type=std_logic lab=r1}
 C {lab_wire.sym} 450 -880 0 0 {name=p41 sig_type=std_logic lab=r0}
 C {lab_wire.sym} 450 -920 0 0 {name=p42 sig_type=std_logic lab=divr_en}
@@ -247,7 +249,7 @@ C {lab_wire.sym} 900 -240 0 1 {name=p50 sig_type=std_logic lab=cpb2}
 C {lab_wire.sym} 980 -240 0 1 {name=p51 sig_type=std_logic lab=csc}
 C {parax_cap.sym} 810 -630 0 0 {name=C1 gnd=0 value=\{CLOAD\} m=1}
 C {parax_cap.sym} 890 -630 0 0 {name=C2 gnd=0 value=\{CLOAD\} m=1}
-C {gnd.sym} 640 -380 0 0 {name=l4 lab=GND}
+C {gnd.sym} 520 -1070 0 0 {name=l4 lab=GND}
 C {lab_wire.sym} 450 -840 0 0 {name=p36 sig_type=std_logic lab=chp_en}
 C {lab_wire.sym} 450 -660 0 0 {name=p52 sig_type=std_logic lab=tst2
 }

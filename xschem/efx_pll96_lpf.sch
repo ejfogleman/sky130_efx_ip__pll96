@@ -10,9 +10,9 @@ csc:
 0 ==> 2.0 pF, 20 pF } -59.77696300896434 -760 0 0 0.4 0.4 {}
 T {Resistor scaling
 rsc[1],rsc[0]:
-00 ==> R = 40 kOhm
-01 ==> R = 27 kOhm
-11 ==> R = 20 kOhm} -70 -610 0 0 0.4 0.4 {}
+00 ==> R = 47.5 kOhm
+01 ==> R = 31.7 kOhm
+11 ==> R = 23.7 kOhm} -70 -610 0 0 0.4 0.4 {}
 T {vc2: sense-
 only node} 250.2230369910357 -620 0 0 0.4 0.4 {}
 N 220 -430 330 -430 {
@@ -431,32 +431,32 @@ model=pfet_01v8_lvt
 spiceprefix=X
 }
 C {sky130_fd_pr/res_high_po_0p69.sym} 220 -230 0 0 {name=R1
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
 C {sky130_fd_pr/res_high_po_0p69.sym} 220 -310 0 0 {name=R2
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
 C {sky130_fd_pr/res_high_po_0p69.sym} 220 -390 0 0 {name=R3
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
 C {sky130_fd_pr/res_high_po_0p69.sym} 390 -230 0 0 {name=R4
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
 C {sky130_fd_pr/res_high_po_0p69.sym} 390 -310 0 0 {name=R5
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
 C {sky130_fd_pr/res_high_po_0p69.sym} 390 -390 0 0 {name=R6
-L=12.96
+L=15.3
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
