@@ -1,3 +1,9 @@
 [submodule "dependencies/sky130_efx_ip__lvdig"]
 	path = dependencies/sky130_efx_ip__lvdig
 	url = ../sky130_efx_ip__lvdig.git
+[submodule "dependencies/sky130_ocd_ip__biasgen"]
+	path = dependencies/sky130_ocd_ip__biasgen
+	url = ../../RTimothyEdwards/sky130_ocd_ip__biasgen.git
+[submodule "dependencies/sky130_cw_ip"]
+	path = dependencies/sky130_cw_ip
+	url = ../../efabless/sky130_cw_ip.git

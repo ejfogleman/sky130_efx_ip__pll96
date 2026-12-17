@@ -1,5 +1,8 @@
 # Python packages for design tools
-# Versions are the ones installed in the project .venv (Python 3.12).
+# Lower bounds only: the notebook uses nothing version-specific. Tested at the
+# bounds (Python 3.10) and with the newest releases (Python 3.12, where pip
+# picks numpy 2.5 / matplotlib 3.11, which need Python >= 3.12 / 3.11; on an
+# older Python pip picks the newest release that supports it).
 #
 #   python3 -m venv .venv
 #   .venv/bin/pip install -r requirements.txt
@@ -10,8 +13,8 @@
 #
 # sympy, numpy, matplotlib: loop-filter notebook (doc/pll-filter/pll-filter.ipynb)
 # openpyxl: reading/writing doc/pll-filter/pll-filter.xlsx
-sympy==1.14.0
-numpy==2.5.5
-matplotlib==3.11.2
-openpyxl==3.1.5
-jupyterlab==4.6.6
+sympy>=1.12
+numpy>=1.24
+matplotlib>=3.7
+openpyxl>=3.1
+jupyterlab>=4.0
