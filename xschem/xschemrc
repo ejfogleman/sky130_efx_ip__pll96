@@ -11,9 +11,15 @@ if {![info exists PDK]} {
 append XSCHEM_LIBRARY_PATH :[file dirname [info script]]
 
 # Load each dependency's own xschemrc (recursive: they do the same).
-# Dependencies are git submodules in ../dependencies/<ip_block>/.
-foreach rc [glob -nocomplain [file dirname [info script]]/../dependencies/*/xschem/xschemrc] {
-    source $rc
+# Dependencies are git submodules in ../dependencies/<ip_block>/. A dependency
+# that doesn't track an xschemrc (e.g. sky130_ocd_ip__biasgen) gets its xschem
+# directory added to the library path instead.
+foreach dir [lsort [glob -nocomplain -type d [file dirname [info script]]/../dependencies/*/xschem]] {
+    if {[file exists $dir/xschemrc]} {
+        source $dir/xschemrc
+    } else {
+        append XSCHEM_LIBRARY_PATH :[file normalize $dir]
+    }
 }
 
 # Netlists go to <project>/sim (created if missing), for ngspice run from the

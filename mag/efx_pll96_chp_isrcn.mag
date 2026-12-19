@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1796944856
+timestamp 1797648702
 << poly >>
 rect 108 269 324 288
 rect 108 235 127 269
@@ -33,7 +33,7 @@ rect 306 234 324 270
 rect 108 216 324 234
 rect -180 -144 612 0
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_0
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 36 0 1 36
 box -216 -36 576 180
 << end >>

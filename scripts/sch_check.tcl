@@ -88,6 +88,11 @@ proc on_segment {px py x1 y1 x2 y2} {
   return [expr {abs(($x2-$x1)*($py-$y1) - ($y2-$y1)*($px-$x1)) < $eps}]
 }
 
+# Bus notation expanded to its bit nets, comma-separated, the way xschem
+# netlists it: "a[1:0]" -> "a[1],a[0]", "2*(x),y" -> "x,x,y".
+proc bits {lab} { lindex [xschem expandlabel $lab] 0 }
+proc same_net {a b} { expr {$a eq $b || [bits $a] eq [bits $b]} }
+
 # Device pins (non-label instances): coordinate -> {inst pin net}; and all
 # property values, for nets connected by name (VPWR=vdd ...)
 set ninst [xschem get instances]
@@ -122,7 +127,7 @@ for {set i 0} {$i < $ninst} {incr i} {
     if {[on_segment $px $py $x1 $y1 $x2 $y2]} {
       set found 1
       set net [xschem getprop wire $w lab]
-      if {$net ne $lab} {
+      if {![same_net $net $lab]} {
         report name-conflict "$name ($type) lab=$lab is on a wire netlisted as '$net' ($px,$py)"
       }
       break
@@ -132,14 +137,14 @@ for {set i 0} {$i < $ninst} {incr i} {
     lassign $d dx dy dinst dpin dnet
     if {$dx == $px && $dy == $py} {
       set found 1
-      if {$dnet ne $lab} {
+      if {![same_net $dnet $lab]} {
         report name-conflict "$name ($type) lab=$lab is on pin $dinst:$dpin netlisted as '$dnet' ($px,$py)"
       }
       break
     }
   } }
   if {$found} {
-    dict set attached $lab 1
+    foreach b [split [bits $lab] ,] { dict set attached $b 1 }
   } else {
     lappend loose [list $name $type $lab $px $py]
   }
@@ -148,7 +153,13 @@ for {set i 0} {$i < $ninst} {incr i} {
 # with that name is attached, or an instance property names it.
 foreach l $loose {
   lassign $l name type lab px py
-  if {![dict exists $attached $lab] && ![dict exists $propvals $lab]} {
+  # a bus label is connected if any of its bits is (e.g. an ipin ctl[15:0]
+  # whose bits are wired by name as ctl[0] ... ctl[15])
+  set used [dict exists $propvals $lab]
+  foreach b [split [bits $lab] ,] {
+    if {[dict exists $attached $b] || [dict exists $propvals $b]} { set used 1 }
+  }
+  if {!$used} {
     report dangling-label "$name ($type) lab=$lab touches no wire or device pin, and nothing else is named $lab ($px,$py)"
   }
 }

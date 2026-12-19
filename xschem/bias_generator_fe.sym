@@ -1,0 +1,66 @@
+v {xschem version=3.4.7 file_version=1.2}
+K {type=subcircuit
+format="@name @pinlist @symname"
+template="name=x1"
+schematic=bias_generator_fe.sch
+}
+T {@symname} -94.5 -6 0 0 0.3 0.3 {}
+T {@name} 135 -122 0 0 0.2 0.2 {}
+P 4 5 130 -110 -130 -110 -130 110 130 110 130 -110 {}
+B 5 -152.5 -102.5 -147.5 -97.5 {name=vbg dir=in}
+L 4 -150 -100 -130 -100 {}
+T {vbg} -125 -104 0 0 0.2 0.2 {}
+B 5 -152.5 -82.5 -147.5 -77.5 {name=ena dir=in}
+L 4 -150 -80 -130 -80 {}
+T {ena} -125 -84 0 0 0.2 0.2 {}
+B 5 -152.5 -62.5 -147.5 -57.5 {name=ena_snk_test0 dir=in}
+L 4 -150 -60 -130 -60 {}
+T {ena_snk_test0} -125 -64 0 0 0.2 0.2 {}
+B 5 -152.5 -42.5 -147.5 -37.5 {name=ena_src_test0 dir=in}
+L 4 -150 -40 -130 -40 {}
+T {ena_src_test0} -125 -44 0 0 0.2 0.2 {}
+B 5 147.5 -102.5 152.5 -97.5 {name=dvdd dir=inout}
+L 7 130 -100 150 -100 {}
+T {dvdd} 125 -104 0 1 0.2 0.2 {}
+B 5 -152.5 -22.5 -147.5 -17.5 {name=ref_sel_coarse dir=in}
+L 4 -150 -20 -130 -20 {}
+T {ref_sel_coarse} -125 -24 0 0 0.2 0.2 {}
+B 5 147.5 -82.5 152.5 -77.5 {name=dvss dir=inout}
+L 7 130 -80 150 -80 {}
+T {dvss} 125 -84 0 1 0.2 0.2 {}
+B 5 147.5 -62.5 152.5 -57.5 {name=shld2 dir=inout}
+L 7 130 -60 150 -60 {}
+T {shld2} 125 -64 0 1 0.2 0.2 {}
+B 5 -152.5 -2.5 -147.5 2.5 {name=ref_sel_fine dir=in}
+L 4 -150 0 -130 0 {}
+T {ref_sel_fine} -125 -4 0 0 0.2 0.2 {}
+B 5 147.5 -42.5 152.5 -37.5 {name=avdd dir=inout}
+L 7 130 -40 150 -40 {}
+T {avdd} 125 -44 0 1 0.2 0.2 {}
+B 5 147.5 -22.5 152.5 -17.5 {name=pcasc dir=out}
+L 4 130 -20 150 -20 {}
+T {pcasc} 125 -24 0 1 0.2 0.2 {}
+B 5 147.5 -2.5 152.5 2.5 {name=pbias dir=out}
+L 4 130 0 150 0 {}
+T {pbias} 125 -4 0 1 0.2 0.2 {}
+B 5 -152.5 17.5 -147.5 22.5 {name=ref_in dir=in}
+L 4 -150 20 -130 20 {}
+T {ref_in} -125 16 0 0 0.2 0.2 {}
+B 5 147.5 17.5 152.5 22.5 {name=src_test0 dir=inout}
+L 7 130 20 150 20 {}
+T {src_test0} 125 16 0 1 0.2 0.2 {}
+B 5 -152.5 37.5 -147.5 42.5 {name=ref_sel_vbg dir=in}
+L 4 -150 40 -130 40 {}
+T {ref_sel_vbg} -125 36 0 0 0.2 0.2 {}
+B 5 147.5 37.5 152.5 42.5 {name=snk_test0 dir=inout}
+L 7 130 40 150 40 {}
+T {snk_test0} 125 36 0 1 0.2 0.2 {}
+B 5 147.5 57.5 152.5 62.5 {name=nbias dir=out}
+L 4 130 60 150 60 {}
+T {nbias} 125 56 0 1 0.2 0.2 {}
+B 5 147.5 77.5 152.5 82.5 {name=ncasc dir=out}
+L 4 130 80 150 80 {}
+T {ncasc} 125 76 0 1 0.2 0.2 {}
+B 5 147.5 97.5 152.5 102.5 {name=avss dir=inout}
+L 7 130 100 150 100 {}
+T {avss} 125 96 0 1 0.2 0.2 {}

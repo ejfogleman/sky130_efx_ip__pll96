@@ -4,3 +4,19 @@
 # Nets placed with the noconn symbol are skipped automatically; prefer that in
 # the schematic over an entry here. Never waive auto-named nets (net1, ...):
 # their names change when the schematic is edited.
+# tb_efx_pll96_biasgen_noise: CCVS outputs (H_N, H_NP in the s1 code block)
+# that .noise reads as the sensed currents
+<top> inoise      # .noise output: 1 V/A of i(V_SENSE)
+<top> inoise_np   # .noise output: 1 V/A of i(V_NP)
+# dependencies/sky130_ocd_ip__biasgen: shield ports (layout-only, no devices)
+bias_nstack shld2  # biasgen shield port, no devices in schematic
+bias_nstack shld3  # biasgen shield port, no devices in schematic
+bias_pstack shld2  # biasgen shield port, no devices in schematic
+bias_pstack shld3  # biasgen shield port, no devices in schematic
+bias_nset shld2    # biasgen shield port, no devices in schematic
+bias_nset shld3    # biasgen shield port, no devices in schematic
+bias_pset shld3    # biasgen shield port, no devices in schematic
+bias_pset2 shld2   # biasgen shield port, no devices in schematic
+bias_pset2 shld3   # biasgen shield port, no devices in schematic
+# dependencies/sky130_cw_ip
+sky130_cw_ip__bandgap_nobias vsub  # substrate pin, no devices in schematic

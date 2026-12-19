@@ -1,9 +1,10 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797041573
+timestamp 1797702806
 << nwell >>
-rect -1476 1368 -684 2160
+rect -1728 1908 -684 2160
+rect -1476 1368 -684 1908
 << poly >>
 rect -1188 1925 -972 1944
 rect -1188 1891 -1169 1925
@@ -32,7 +33,7 @@ rect -1169 307 -991 341
 rect -521 307 -343 341
 rect 127 307 305 341
 << locali >>
-rect -1476 2196 -720 2268
+rect -5508 2196 -720 2268
 rect -1440 1368 -1368 2196
 rect -1296 2088 -1224 2196
 rect -1296 1926 -972 1944
@@ -139,11 +140,15 @@ rect -234 126 -216 234
 rect -936 108 -216 126
 rect -1476 -72 468 72
 use efx_pll96_chp_amp  efx_pll96_chp_amp_0
-timestamp 1797005427
+timestamp 1797648702
 transform 1 0 2340 0 1 252
 box -1224 -324 2160 2052
+use efx_pll96_chp_bias  efx_pll96_chp_bias_0
+timestamp 1797702725
+transform 1 0 -1152 0 1 -72
+box -4356 0 -180 1584
 use efx_pll96_chp_isrcnc  efx_pll96_chp_isrcnc_0
-timestamp 1796945304
+timestamp 1797648702
 transform 1 0 648 0 1 72
 box -180 -144 612 648
 use efx_pll96_chp_isrcpc  efx_pll96_chp_isrcpc_0
@@ -159,31 +164,47 @@ timestamp 1797005427
 transform 1 0 -648 0 1 0
 box -180 864 612 2304
 use efx_pll96_chp_iupdn  efx_pll96_chp_iupdn_0
-timestamp 1797005427
+timestamp 1797701349
 transform 1 0 1944 0 1 0
 box 2412 -72 7092 2304
+use efx_pll96_dbuf  efx_pll96_dbuf_0
+timestamp 1794972532
+transform 1 0 -2880 0 1 1584
+box -180 -72 576 720
+use efx_pll96_dbuf  efx_pll96_dbuf_1
+timestamp 1794972532
+transform 1 0 -3600 0 1 1584
+box -180 -72 576 720
+use efx_pll96_dbuf  efx_pll96_dbuf_2
+timestamp 1794972532
+transform 1 0 -4320 0 1 1584
+box -180 -72 576 720
+use efx_pll96_dbuf  efx_pll96_dbuf_4
+timestamp 1794972532
+transform 1 0 -2160 0 1 1584
+box -180 -72 576 720
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_1
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 36 0 1 108
 box -216 -36 576 180
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_2
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 36 0 1 396
 box -216 -36 576 180
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_3
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 -612 0 1 396
 box -216 -36 576 180
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_4
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 -612 0 1 108
 box -216 -36 576 180
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_5
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 -1260 0 1 396
 box -216 -36 576 180
 use nmos_n4_f1_l1440_tl_tr  nmos_n4_f1_l1440_tl_tr_6
-timestamp 1796857663
+timestamp 1797648702
 transform 1 0 -1260 0 1 108
 box -216 -36 576 180
 use pmos_n4_f1_l1440_tl_tr  pmos_n4_f1_l1440_tl_tr_0

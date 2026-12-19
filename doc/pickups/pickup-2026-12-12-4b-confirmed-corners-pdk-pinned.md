@@ -66,7 +66,54 @@ Commit only when the user asks. End commit messages with `Co-Authored-By: Claude
 - Scratch (a reboot clears it): `/tmp/nix-shell.si9iqA/claude-1000/s/623656722510/scratchpad/run4b/` holds the run dirs `<F>_<corner>/` (`tb.spice`, `config.inc`, `.spiceinit` with `num_threads=1`) and the launchers `runall.sh`/`runtt.sh` (detached with `setsid nohup`, appending to `progress.txt`). The results themselves are copied into `sim/`.
 - The superseded pickup's scratch scripts (`pm.py`, `sumreg.py`, `os.py`, t-gate and noise decks) were on thomas.
 
+### 2.2 chp_bias: 3-high vs 2-high NMOS stack noise (2026-12-18)
+
+**Decision (user, 2026-12-18): revert `efx_pll96_chp_bias` to the 2-high stack.** The 3-stack's noise gain is minimal.
+
+- **The two versions:**
+  - 3-stack, as committed in b037931: MNx → MNxT → MNxT2 to gnd, each 0.72/1.44 (effectively L = 4.32).
+  - 2-stack: MNxT2 removed and the MNxT sources tied to gnd (effectively L = 2.88).
+  - Neither git nor the earlier pickups recorded a 2-vs-3 comparison, so these runs are the first.
+- **Bench:** `tb_efx_pll96_biasgen_noise`, tt, 27 °C, chp_bias code b = 000. The quantity is `ibnp` current noise (the 4 µA tap).
+- **2-stack variant:** a hand-edited copy of the netlist. Every MNxT2 was deleted and the MNxT sources moved to gnd. The schematic was not changed.
+
+| `ibnp` integrated noise | 3-stack | 2-stack | Δ |
+|---|---|---|---|
+| Real bias chain (bandgap + biasgen, 2.18 µA), 10 Hz–1 MHz | 6.77 nA rms | 7.26 nA rms | +0.6 dB |
+| Real bias chain, 1 kHz–1 MHz | 6.65 | 7.08 | +0.5 dB |
+| Ideal noiseless 2 µA (chp_bias alone), 10 Hz–1 MHz | 2.37 | 3.33 | +2.9 dB (1.40×) |
+| Ideal 2 µA, 10 Hz–1 kHz | 0.89 | 1.32 | +3.4 dB |
+| Ideal 2 µA, 1 kHz–1 MHz | 2.20 | 3.06 | +2.9 dB |
+
+- **Ideal-source densities** (A/√Hz, 3-stack → 2-stack):
+  - 100 Hz: 41.1 → 60.8 p
+  - 1 kHz: 15.7 → 23.2 p
+  - 10 kHz: 6.08 → 8.94 p
+  - 100 kHz: 2.62 → 3.71 p
+  - 1 MHz: 1.58 → 2.06 p
+- **Why the increase is small in the full chain:**
+  - The bandgap amplifier (`x_bg.x1.xamp` xm4/xm5) is 70–78 % of the `ibnp` noise power with the real chain.
+  - chp_bias's share is about 12 % with the 3-stack and 21 % with the 2-stack.
+  - The largest chp_bias contributors are the diode devices MN3[1:0], each about 82 % 1/f.
+  - Mirror noise barely depends on what drives it: the `noise_rank.py` split of the real-chain run gives 2.30 / 3.21 nA (1 kHz–1 MHz), which matches the ideal-source 2.20 / 3.06 nA.
+- **Operating point, real chain** (3-stack → 2-stack):
+  - `v(ibpn_2u)`: 0.830 → 0.777 V, which gives the biasgen source 53 mV more headroom.
+  - `ibnp` DC: 4.456 → 4.521 µA (+1.5 %).
+- **How the ideal-source run was set up:** `V_PARK ibias 0 0.83` holds the biasgen output; `I_ID vdd18 ibias_id 2u` feeds `V_SENSE ibias_id ibpn_2u 0`.
+- **How the 10 Hz–1 MHz totals were computed:** the bench prints only 10 Hz–1 G and 1 k–1 M totals. These come from integrating the `.raw` spectra (40 points/decade) with the trapezoid rule. Checked: the same integration over 1 kHz–1 MHz reproduces ngspice's 6.65 nA.
+- **Scratch** (a reboot clears it): `/tmp/nix-shell.nNtw2M/claude-1000/s/594209918317/scratchpad/stack/`.
+  - `s3/`, `s2/`: real chain.
+  - `s3i/`, `s2i/`: ideal source.
+  - Each holds `tb.spice`, `tb.out` and the `.raw`.
+  - `integ.py` does the integration: `python3 -I integ.py <raw>...`.
+  - The `s3` baseline reproduces `sim/biasgen_noise.out` exactly.
+
 ## 3. What's still to do
+
+0. **Revert `efx_pll96_chp_bias` to the 2-high stack** (§2.2). This is the user's schematic edit. Afterwards:
+   - Re-netlist every bench that includes chp_bias (`make sim`).
+   - Update the untracked `mag/efx_pll96_chp_bias.mag` to match, then run LVS.
+   - Rerun `chp_bias` (16-code sweep; the 2.4–3.9 % error at 1.8 V was measured with the 3-stack) and the chp noise bench.
 
 1. **Phase-margin re-centring** (superseded pickup §2.2, §3 item 2): margins are 26–32.5° at tt with the sampling delay and the ~3 pF VCO gate on C2. The user decides R / C2 changes.
 2. **Before layout/LVS of the chp** (superseded §3 item 3): remove `RUP`, `RDN`, `RUP1`, `RDN1`; fix the "(ibnp_1u)" note; update the lpf layout for 4b (hvt implant, twice the PMOS units on the csc and rsc switches).

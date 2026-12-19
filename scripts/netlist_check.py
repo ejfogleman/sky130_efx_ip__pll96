@@ -45,6 +45,7 @@ PDK_DEVICES = [
     (r"sky130_fd_pr__cap_mim_\w+", 2, {"W", "L", "MF", "m", "mult"}, {"W", "L"}),
     (r"sky130_fd_pr__cap_var_\w+", 3, {"W", "L", "VM", "m", "mult"}, {"W", "L"}),
     (r"sky130_fd_pr__diode_\w+", 2, {"area", "pj", "m", "mult"}, set()),
+    (r"sky130_fd_pr__pnp_05v5_\w+", 3, {"m", "mult"}, set()),  # c b e; size is in the model name
 ]
 # Terminal counts of SPICE primitives, by first letter
 PRIM_NODES = {"R": 2, "C": 2, "L": 2, "V": 2, "I": 2, "B": 2, "D": 2,
