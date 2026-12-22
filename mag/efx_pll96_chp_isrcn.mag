@@ -1,7 +1,7 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797648702
+timestamp 1797710103
 << poly >>
 rect 108 269 324 288
 rect 108 235 127 269
@@ -17,8 +17,7 @@ rect 108 216 324 234
 rect -144 144 -72 180
 rect 0 144 72 180
 rect -144 -36 -72 72
-rect 360 -36 432 72
-rect 504 -36 576 72
+rect 360 -36 576 180
 rect -180 -108 612 -36
 << viali >>
 rect 126 269 306 270

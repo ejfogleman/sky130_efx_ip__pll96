@@ -1,0 +1,28 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797899062
+<< metal3 >>
+rect -1260 0 1260 1656
+<< mimcap >>
+rect -1224 1583 1224 1620
+rect -1224 73 -1187 1583
+rect 1187 73 1224 1583
+rect -1224 36 1224 73
+<< mimcapcontact >>
+rect -1187 73 1187 1583
+<< metal4 >>
+rect -1188 1583 1188 1584
+rect -1188 73 -1187 1583
+rect 1187 73 1188 1583
+rect -1188 72 1188 73
+<< labels >>
+rlabel metal3 0 18 0 18 0 C2
+port 1 nsew
+rlabel mimcapcontact 0 1566 0 1566 0 C1
+port 2 nsew
+<< properties >>
+string gencell mimcap
+string library efx
+string parameters nw 68 nl 44
+<< end >>

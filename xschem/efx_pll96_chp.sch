@@ -31,10 +31,10 @@ b[2],b[1],b[0]
 0,0,0 ==> 2.0 uA (10 uA chp)} 60 -560 0 0 0.4 0.4 {}
 T {2 uA} 740 -1030 0 1 0.4 0.4 {}
 T {1 uA} 560 -1030 0 1 0.4 0.4 {}
-T {1 uA} 700 -120 0 0 0.4 0.4 {}
+T {5 uA} 700 -120 0 0 0.4 0.4 {}
 N 900 -170 900 -130 {lab=gnd}
 N 900 -300 900 -230 {lab=mn3d}
-N 2470 -900 2470 -830 {lab=mp1d}
+N 2470 -900 2470 -830 {lab=mp1d[4:0]}
 N 2470 -1000 2470 -960 {lab=vdd}
 N 2470 -170 2470 -130 {lab=gnd}
 N 2470 -280 2470 -230 {lab=mn1d}
@@ -67,11 +67,11 @@ lab=gnd}
 N 1370 -170 1370 -130 {
 lab=gnd}
 N 1370 -300 1370 -230 {
-lab=#net1}
+lab=mn24d}
 N 1370 -390 1450 -390 {
-lab=#net2}
+lab=#net1}
 N 1450 -390 1450 -200 {
-lab=#net2}
+lab=#net1}
 N 900 -380 900 -350 {lab=mn1g}
 N 1280 -740 1330 -740 {
 lab=vc2}
@@ -79,8 +79,6 @@ N 900 -1000 900 -960 {
 lab=vdd}
 N 900 -900 900 -830 {
 lab=mp3d}
-N 420 -1000 540 -1000 {
-lab=vdd}
 N 700 -1160 730 -1160 {
 lab=vdd}
 N 700 -1140 730 -1140 {
@@ -128,34 +126,30 @@ lab=mn1cg}
 N 1140 -330 1140 -260 {
 lab=mn1cg}
 N 1080 -440 1080 -430 {
-lab=#net3}
+lab=#net2}
 N 1080 -370 1080 -360 {
-lab=#net4}
+lab=#net3}
 N 1080 -300 1080 -290 {
-lab=#net5}
+lab=#net4}
 N 1120 -540 1140 -540 {
 lab=mn1cg}
 N 1080 -510 1080 -500 {
-lab=#net6}
+lab=#net5}
 N 1140 -540 1140 -470 {
 lab=mn1cg}
 N 1200 -860 1200 -800 {
-lab=#net7}
+lab=mp1cg}
 N 1370 -390 1370 -360 {
-lab=#net2}
+lab=#net1}
 N 1850 -800 1850 -720 {lab=mp20d}
-N 1080 -1000 1490 -1000 {
-lab=vdd}
-N 1490 -1000 2000 -1000 {
+N 1490 -1000 2010 -1000 {
 lab=vdd}
 N 1370 -130 1610 -130 {
 lab=gnd}
 N 1850 -170 1850 -130 {
 lab=gnd}
-N 1850 -300 1850 -230 {
-lab=#net8}
 N 1400 -200 1450 -200 {
-lab=#net2}
+lab=#net1}
 N 1490 -800 1610 -800 {
 lab=mp20d}
 N 1140 -200 1140 -60 {
@@ -163,7 +157,7 @@ lab=mn1g}
 N 1120 -610 1140 -610 {
 lab=mn1cg}
 N 1080 -580 1080 -570 {
-lab=#net9}
+lab=#net6}
 N 1140 -610 1140 -540 {
 lab=mn1cg}
 N 900 -130 1080 -130 {
@@ -188,10 +182,8 @@ N 1610 -280 1610 -230 {lab=mn1d}
 N 2470 -300 2470 -280 {lab=mn1d}
 N 1790 -450 1790 -400 {lab=mp21cg}
 N 1850 -420 1850 -400 {lab=mp21cg}
-N 2000 -1000 2470 -1000 {
+N 2170 -1000 2470 -1000 {
 lab=vdd}
-N 1850 -130 2470 -130 {
-lab=gnd}
 N 1790 -400 1850 -400 {lab=mp21cg}
 N 1790 -690 1810 -690 {lab=mp21cg}
 N 1790 -630 1810 -630 {lab=mp21cg}
@@ -202,44 +194,23 @@ N 1790 -510 1810 -510 {lab=mp21cg}
 N 1790 -570 1790 -510 {lab=mp21cg}
 N 1790 -450 1810 -450 {lab=mp21cg}
 N 1790 -510 1790 -450 {lab=mp21cg}
-N 1850 -400 1850 -360 {lab=mp21cg}
-N 1940 -860 1940 -800 {lab=#net7}
+N 1850 -390 1850 -230 {lab=mp21cg}
+N 1940 -860 1940 -800 {lab=mp1cg}
 N 1610 -800 1850 -800 {lab=mp20d}
 N 1370 -710 1370 -640 {
 lab=mp21nd}
 N 1610 -710 1610 -640 {
 lab=mp21pd}
-N 1370 -580 1370 -390 {lab=#net2}
+N 1370 -580 1370 -390 {lab=#net1}
 N 1610 -580 1610 -280 {lab=mn1d}
 N 1790 -630 1790 -610 {lab=mp21cg}
 N 1410 -610 1790 -610 {lab=mp21cg}
 N 1650 -740 1940 -740 {
 lab=vc_repl}
-N 1200 -860 1940 -860 {
-lab=#net7}
-N 2000 -670 2000 -570 {lab=vc_repl}
-N 1940 -570 2000 -570 {lab=vc_repl}
-N 1960 -710 1970 -710 {lab=vdd}
-N 1960 -740 1960 -710 {lab=vdd}
-N 2000 -740 2040 -740 {lab=vdd}
-N 2040 -740 2040 -710 {lab=vdd}
-N 2030 -710 2040 -710 {lab=vdd}
-N 2000 -1000 2000 -740 {lab=vdd}
-N 1960 -740 2000 -740 {lab=vdd}
-N 2610 -970 2620 -970 {lab=vdd}
-N 2610 -1000 2610 -970 {lab=vdd}
-N 2690 -1000 2690 -970 {lab=vdd}
-N 2680 -970 2690 -970 {lab=vdd}
-N 2610 -1000 2690 -1000 {lab=vdd}
-N 2720 -970 2730 -970 {lab=vdd}
-N 2720 -1000 2720 -970 {lab=vdd}
-N 2800 -1000 2800 -970 {lab=vdd}
-N 2790 -970 2800 -970 {lab=vdd}
-N 2720 -1000 2800 -1000 {lab=vdd}
-N 2470 -1000 2610 -1000 {lab=vdd}
-N 2690 -1000 2720 -1000 {lab=vdd}
-N 2760 -930 2760 -800 {lab=#net7}
-N 1450 -200 1570 -200 {lab=#net2}
+N 2010 -670 2010 -570 {lab=vc_repl}
+N 1940 -570 2010 -570 {lab=vc_repl}
+N 2010 -1000 2010 -730 {lab=vdd}
+N 1450 -200 1570 -200 {lab=#net1}
 N 1760 -200 1760 -60 {lab=mn1g}
 N 1120 -260 1140 -260 {lab=mn1cg}
 N 1080 -770 1080 -680 {
@@ -249,15 +220,13 @@ N 1140 -400 1140 -340 {
 lab=mn1cg}
 N 1150 -340 1150 -330 {lab=mn1cg}
 N 1080 -230 1080 -130 {lab=gnd}
-N 1940 -800 2760 -800 {lab=#net7}
-N 1760 -200 2430 -200 {lab=mn1g}
 N 2170 -690 2170 -580 {lab=vc_repl}
 N 2170 -570 2350 -570 {lab=vc_repl}
 N 2170 -570 2170 -440 {lab=vc_repl}
 N 2160 -570 2170 -570 {lab=vc_repl}
 N 2160 -580 2170 -580 {lab=vc_repl}
 N 2160 -580 2160 -570 {lab=vc_repl}
-N 2000 -570 2160 -570 {lab=vc_repl}
+N 2010 -570 2160 -570 {lab=vc_repl}
 N 2780 -570 2970 -570 {
 lab=vc}
 N 2770 -570 2770 -440 {lab=vc}
@@ -275,35 +244,29 @@ N 2100 -660 2130 -660 {lab=p_b}
 N 720 -1000 720 -960 {
 lab=vdd}
 N 720 -900 720 -830 {
-lab=mp2d}
+lab=mp2d[1:0]}
 N 720 -1000 900 -1000 {
 lab=vdd}
 N 540 -1000 720 -1000 {
 lab=vdd}
-N 780 -930 2650 -930 {lab=mp1g}
 N 540 -1000 540 -960 {lab=vdd}
-N 540 -900 540 -880 {lab=#net10}
-N 600 -850 600 -800 {lab=#net7}
-N 580 -930 600 -930 {lab=#net7}
-N 540 -820 540 -800 {lab=#net7}
-N 600 -800 1200 -800 {lab=#net7}
+N 540 -900 540 -880 {lab=#net7}
+N 600 -850 600 -800 {lab=mp1cg}
+N 580 -930 600 -930 {lab=mp1cg}
+N 540 -820 540 -800 {lab=mp1cg}
+N 600 -800 1200 -800 {lab=mp1cg}
 N 540 -800 600 -800 {
-lab=#net7}
-N 570 -850 600 -850 {lab=#net7}
-N 600 -930 600 -850 {lab=#net7}
-N 540 -800 540 -350 {lab=#net7}
+lab=mp1cg}
+N 570 -850 600 -850 {lab=mp1cg}
+N 600 -930 600 -850 {lab=mp1cg}
+N 540 -800 540 -350 {lab=mp1cg}
 N 940 -200 980 -200 {lab=mn1g}
 N 940 -330 1140 -330 {lab=mn1cg}
 N 1140 -340 1140 -330 {
 lab=mn1cg}
-N 1020 -200 1020 -190 {lab=mn1g}
-N 980 -200 1020 -200 {lab=mn1g}
-N 1220 -330 1220 -190 {lab=mn1cg}
-N 1220 -330 2430 -330 {lab=mn1cg}
-N 1020 -200 1140 -200 {lab=mn1g}
+N 980 -200 1140 -200 {lab=mn1g}
 N 1140 -60 1760 -60 {lab=mn1g}
-N 1150 -330 1220 -330 {lab=mn1cg}
-N 960 -160 1180 -160 {lab=en_b}
+N 1150 -330 2430 -330 {lab=mn1cg}
 N 720 -750 720 -350 {lab=mp1g}
 N 780 -930 780 -750 {lab=mp1g}
 N 760 -930 780 -930 {lab=mp1g}
@@ -331,10 +294,38 @@ N 720 -150 720 -130 {lab=gnd}
 N 420 -130 720 -130 {
 lab=gnd}
 N 500 -410 500 -350 {lab=ibpn_2u}
-N 2590 -570 2590 -560 {lab=vc}
-N 2350 -570 2350 -560 {lab=vc_repl}
+N 2590 -570 2590 -500 {lab=vc}
+N 2350 -570 2350 -500 {lab=vc_repl}
+N 1720 -940 1720 -930 {lab=mp1g}
+N 2350 -630 2350 -570 {lab=vc_repl}
+N 2590 -630 2590 -570 {lab=vc}
+N 780 -930 1720 -930 {lab=mp1g}
+N 1200 -860 1940 -860 {
+lab=mp1cg}
+N 2000 -480 2000 -400 {lab=mp21cg}
+N 1960 -400 2000 -400 {lab=mp21cg}
+N 1960 -450 1960 -400 {lab=mp21cg}
+N 1850 -390 1860 -390 {lab=mp21cg}
+N 1850 -400 1850 -390 {lab=mp21cg}
+N 1860 -400 1960 -400 {lab=mp21cg}
+N 1860 -400 1860 -390 {lab=mp21cg}
+N 2170 -130 2470 -130 {
+lab=gnd}
+N 2170 -230 2170 -130 {lab=gnd}
+N 340 -1000 540 -1000 {lab=vdd}
+N 2170 -1000 2170 -900 {lab=vdd}
+N 1080 -1000 1490 -1000 {
+lab=vdd}
+N 2010 -1000 2170 -1000 {
+lab=vdd}
+N 1850 -130 2170 -130 {
+lab=gnd}
+N 1760 -200 2430 -200 {lab=mn1g}
+N 1720 -930 2430 -930 {lab=mp1g}
+N 1940 -800 2430 -800 {lab=mp1cg}
+N 1660 -970 1680 -970 {lab=en_bb}
 C {title_efx.sym} 200 -40 0 0 {name=l1 author="ejfogleman"}
-C {iopin.sym} 420 -1000 0 1 {name=p1 lab=vdd}
+C {iopin.sym} 340 -1000 0 1 {name=p1 lab=vdd}
 C {iopin.sym} 420 -130 0 1 {name=p2 lab=gnd}
 C {sky130_fd_pr/nfet3_01v8.sym} 920 -200 0 1 {name=MN3
 W=0.72
@@ -366,12 +357,12 @@ sa=0 sb=0 sd=0
 model=nfet_01v8
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2450 -930 0 0 {name=MP1[14:0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2450 -930 0 0 {name=MP1[4:0]
 W=0.72
 L=1.44
 body=vdd
 nf=1
-mult=1
+mult=3
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -495,14 +486,14 @@ C {lab_wire.sym} 2360 -930 0 0 {name=p16 sig_type=std_logic lab=mp1g}
 C {lab_wire.sym} 2360 -200 0 0 {name=p18 sig_type=std_logic lab=mn1g}
 C {lab_wire.sym} 2460 -720 0 0 {name=p19 sig_type=std_logic lab=mp1cd}
 C {lab_wire.sym} 2460 -410 0 0 {name=p20 sig_type=std_logic lab=mn1cd}
-C {lab_wire.sym} 2470 -860 0 0 {name=p21 sig_type=std_logic lab=mp1d}
+C {lab_wire.sym} 2470 -860 0 0 {name=p21 sig_type=std_logic lab=mp1d[4:0]}
 C {lab_wire.sym} 2470 -250 0 0 {name=p22 sig_type=std_logic lab=mn1d}
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1510 -930 0 1 {name=MP20[14:0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1510 -930 0 1 {name=MP20[4:0]
 W=0.72
 L=1.44
 body=vdd
 nf=1
-mult=1
+mult=3
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -515,43 +506,12 @@ spiceprefix=X
 C {lab_wire.sym} 2020 -570 0 1 {name=p5 sig_type=std_logic lab=vc_repl}
 C {ipin.sym} 430 -1130 0 0 {name=p26 lab=en}
 C {ipin.sym} 840 -1240 0 0 {name=p28 lab=b[2]}
-C {lab_pin.sym} 960 -160 0 0 {name=p40 sig_type=std_logic lab=en_b}
-C {sky130_fd_pr/nfet3_01v8.sym} 1200 -160 0 0 {name=MN30
-W=0.54
-L=0.15
-body=gnd
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
-C {sky130_fd_pr/nfet3_01v8.sym} 1000 -160 0 0 {name=MN31
-W=0.54
-L=0.15
-body=gnd
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1630 -740 0 1 {name=MP21P
-W=1.44
+W=5.76
 L=0.42
 body=vdd
 nf=2
-mult=2
+mult=1
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -562,11 +522,11 @@ model=pfet_01v8_lvt
 spiceprefix=X
 }
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1350 -740 0 0 {name=MP21N
-W=1.44
+W=5.76
 L=0.42
 body=vdd
 nf=2
-mult=2
+mult=1
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -606,11 +566,11 @@ sa=0 sb=0 sd=0
 model=nfet_01v8
 spiceprefix=X
 }
-C {sky130_fd_pr/nfet3_01v8.sym} 1390 -330 0 1 {name=MN24C[1:0]
-W=0.72
+C {sky130_fd_pr/nfet3_01v8.sym} 1390 -330 0 1 {name=MN24C
+W=1.44
 L=0.42
 body=gnd
-nf=1
+nf=2
 mult=1
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
@@ -636,12 +596,12 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 880 -930 0 0 {name=MP3[2:0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 880 -930 0 0 {name=MP3
 W=0.72
 L=1.44
 body=vdd
 nf=1
-mult=1
+mult=3
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -685,12 +645,12 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1060 -930 0 0 {name=MP4[2:0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1060 -930 0 0 {name=MP4
 W=0.72
 L=1.44
 body=vdd
 nf=1
-mult=1
+mult=3
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -790,21 +750,6 @@ sa=0 sb=0 sd=0
 model=nfet_01v8
 spiceprefix=X
 }
-C {sky130_fd_pr/nfet3_01v8.sym} 1830 -330 0 0 {name=MN25C
-W=0.72
-L=0.42
-body=gnd
-nf=1
-mult=1
-ad="'int((nf+1)/2) * W/nf * 0.29'" 
-pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
-as="'int((nf+2)/2) * W/nf * 0.29'" 
-ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
-nrd="'0.29 / W'" nrs="'0.29 / W'"
-sa=0 sb=0 sd=0
-model=nfet_01v8
-spiceprefix=X
-}
 C {lab_wire.sym} 1480 -800 0 0 {name=p25 sig_type=std_logic lab=mp20d}
 C {sky130_fd_pr/nfet3_01v8.sym} 1100 -610 0 1 {name=MN4[5]
 W=0.72
@@ -822,7 +767,7 @@ model=nfet_01v8
 spiceprefix=X
 }
 C {ipin.sym} 2970 -780 0 1 {name=p38 lab=vc2}
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -690 0 0 {name=MP1
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -690 0 0 {name=MP22[0]
 W=0.72
 L=0.42
 body=vdd
@@ -837,7 +782,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -630 0 0 {name=MP2
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -630 0 0 {name=MP22[1]
 W=0.72
 L=0.42
 body=vdd
@@ -852,7 +797,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -570 0 0 {name=MP3
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -570 0 0 {name=MP22[2]
 W=0.72
 L=0.42
 body=vdd
@@ -867,7 +812,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -510 0 0 {name=MP4
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -510 0 0 {name=MP22[3]
 W=0.72
 L=0.42
 body=vdd
@@ -882,7 +827,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -450 0 0 {name=MP5
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1830 -450 0 0 {name=MP22[4]
 W=0.72
 L=0.42
 body=vdd
@@ -931,54 +876,9 @@ C {lab_wire.sym} 1520 -610 0 0 {name=p7 sig_type=std_logic lab=mp21cg
 }
 C {lab_wire.sym} 1610 -670 0 0 {name=p8 sig_type=std_logic lab=mp21pd}
 C {lab_wire.sym} 1370 -670 0 0 {name=p29 sig_type=std_logic lab=mp21nd}
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2000 -690 3 0 {name=MPCAP1
-W=28.8
-L=5.58
-body=vdd
-nf=2
-mult=1
-ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
-pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
-as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
-ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
-nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
-sa=0 sb=0 sd=0
-model=pfet_01v8_lvt
-spiceprefix=X
-}
 C {lab_wire.sym} 900 -860 0 0 {name=p37 sig_type=std_logic lab=mp3d}
 C {lab_wire.sym} 1080 -860 0 0 {name=p39 sig_type=std_logic lab=mp4d}
 C {lab_wire.sym} 900 -260 0 0 {name=p42 sig_type=std_logic lab=mn3d}
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2650 -950 3 0 {name=MPCAP2
-W=28.8
-L=5.58
-body=vdd
-nf=2
-mult=1
-ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
-pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
-as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
-ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
-nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
-sa=0 sb=0 sd=0
-model=pfet_01v8_lvt
-spiceprefix=X
-}
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2760 -950 3 0 {name=MPCAP3
-W=28.8
-L=5.58
-body=vdd
-nf=2
-mult=1
-ad="expr('int((@nf + 1)/2) * @W / @nf * 0.29')"
-pd="expr('2*int((@nf + 1)/2) * (@W / @nf + 0.29)')"
-as="expr('int((@nf + 2)/2) * @W / @nf * 0.29')"
-ps="expr('2*int((@nf + 2)/2) * (@W / @nf + 0.29)')"
-nrd="expr('0.29 / @W ')" nrs="expr('0.29 / @W ')"
-sa=0 sb=0 sd=0
-model=pfet_01v8_lvt
-spiceprefix=X
-}
 C {sky130_fd_pr/pfet3_01v8.sym} 2150 -660 0 0 {name=MP11D
 W=0.72
 L=0.15
@@ -1059,12 +959,12 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 740 -930 0 1 {name=MP2[5:0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 740 -930 0 1 {name=MP2[1:0]
 W=0.72
 L=1.44
 body=vdd
 nf=1
-mult=1
+mult=3
 ad="'int((nf+1)/2) * W/nf * 0.29'" 
 pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
 as="'int((nf+2)/2) * W/nf * 0.29'" 
@@ -1074,7 +974,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {lab_wire.sym} 720 -860 0 1 {name=p3 sig_type=std_logic lab=mp2d}
+C {lab_wire.sym} 720 -860 0 1 {name=p3 sig_type=std_logic lab=mp2d[1:0]}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 560 -930 0 1 {name=MP5[0]
 W=0.72
 L=1.44
@@ -1090,7 +990,7 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/pfet3_01v8_lvt.sym} 560 -850 0 1 {name=MP6[0]
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 560 -850 0 1 {name=MP5[1]
 W=0.72
 L=1.44
 body=vdd
@@ -1114,16 +1014,67 @@ C {lab_pin.sym} 400 -280 0 0 {name=p23 sig_type=std_logic lab=b_b[1]}
 C {lab_pin.sym} 400 -220 0 0 {name=p30 sig_type=std_logic lab=b_bb[0]}
 C {lab_pin.sym} 400 -240 0 0 {name=p34 sig_type=std_logic lab=b_b[0]}
 C {iopin.sym} 500 -410 3 0 {name=p35 lab=ibpn_2u}
-C {res.sym} 2590 -600 0 1 {name=RUP
-value="1 noise=0"
-m=1}
-C {res.sym} 2590 -530 0 1 {name=RDN
-value="1 noise=0"
-m=1}
-C {res.sym} 2350 -600 0 1 {name=RUP1
-value="1 noise=0"
-m=1}
-C {res.sym} 2350 -530 0 1 {name=RDN1
-value="1 noise=0"
-m=1}
 C {lab_wire.sym} 2360 -800 0 0 {name=p36 sig_type=std_logic lab=mp1cg}
+C {sky130_fd_pr/pfet3_01v8.sym} 1700 -970 0 0 {name=MP32
+W=0.72
+L=0.15
+body=vdd
+nf=1
+mult=1
+ad="'int((nf+1)/2) * W/nf * 0.29'" 
+pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
+as="'int((nf+2)/2) * W/nf * 0.29'" 
+ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
+nrd="'0.29 / W'" nrs="'0.29 / W'"
+sa=0 sb=0 sd=0
+model=pfet_01v8
+spiceprefix=X
+}
+C {lab_pin.sym} 1660 -970 0 0 {name=p41 sig_type=std_logic lab=en_bb}
+C {lab_wire.sym} 1370 -260 0 0 {name=p43 sig_type=std_logic lab=mn24d}
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 1980 -450 0 0 {name=MP22[5]
+W=0.72
+L=0.42
+body=vdd
+nf=1
+mult=1
+ad="'int((nf+1)/2) * W/nf * 0.29'" 
+pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
+as="'int((nf+2)/2) * W/nf * 0.29'" 
+ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
+nrd="'0.29 / W'" nrs="'0.29 / W'"
+sa=0 sb=0 sd=0
+model=pfet_01v8_lvt
+spiceprefix=X
+}
+C {sky130_fd_pr/nfet3_01v8.sym} 2150 -200 0 0 {name=MN1D
+W=0.72
+L=1.44
+body=gnd
+nf=1
+mult=2
+ad="'int((nf+1)/2) * W/nf * 0.29'" 
+pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
+as="'int((nf+2)/2) * W/nf * 0.29'" 
+ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
+nrd="'0.29 / W'" nrs="'0.29 / W'"
+sa=0 sb=0 sd=0
+model=nfet_01v8
+spiceprefix=X
+}
+C {sky130_fd_pr/pfet3_01v8_lvt.sym} 2150 -930 0 0 {name=MP1D
+W=0.72
+L=1.44
+body=vdd
+nf=1
+mult=6
+ad="'int((nf+1)/2) * W/nf * 0.29'" 
+pd="'2*int((nf+1)/2) * (W/nf + 0.29)'"
+as="'int((nf+2)/2) * W/nf * 0.29'" 
+ps="'2*int((nf+2)/2) * (W/nf + 0.29)'"
+nrd="'0.29 / W'" nrs="'0.29 / W'"
+sa=0 sb=0 sd=0
+model=pfet_01v8_lvt
+spiceprefix=X
+}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 2010 -700 2 1 {name=C1 model=cap_mim_m3_1 W=12.24 L=7.92 MF=1 spiceprefix=X}

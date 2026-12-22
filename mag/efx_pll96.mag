@@ -1,17 +1,17 @@
 magic
 tech sky130A
 magscale 1 2
-timestamp 1797702918
+timestamp 1797914576
 << error_p >>
 rect -15194 8424 -15156 8532
 rect -14940 8136 -14902 8424
-rect -2952 -1080 -2943 -1071
-rect -2961 -1089 -2952 -1080
+rect -2448 -684 -2439 -675
+rect -2457 -693 -2448 -684
 << error_s >>
 rect -1116 22212 -934 22644
 rect -1116 21996 -970 22212
 use efx_pll96_chp  efx_pll96_chp_0
-timestamp 1797702806
+timestamp 1797914576
 transform 1 0 -4284 0 1 19080
 box -5508 -72 9036 2304
 use efx_pll96_div_f  efx_pll96_div_f_0
@@ -36,6 +36,6 @@ transform 1 0 -1080 0 1 21708
 box -36 -108 5148 2628
 use efx_pll96_vco  efx_pll96_vco_0
 timestamp 1797641103
-transform 1 0 -6948 0 1 -1944
+transform 1 0 -6444 0 1 -1548
 box -2844 -828 10476 5976
 << end >>
