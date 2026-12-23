@@ -153,11 +153,11 @@ use sky130_efx_lvdig__decap20  sky130_efx_lvdig__decap20_8
 timestamp 1794265330
 transform -1 0 -4896 0 1 36
 box 0 -108 720 684
-use sky130_efx_lvdig__filler4__0  sky130_efx_lvdig__filler4_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
+use sky130_efx_lvdig__filler4  sky130_efx_lvdig__filler4_0 ~/Projects/sky130_efx_ip__pll96/mag/../dependencies/sky130_efx_ip__lvdig/mag
 timestamp 1794266170
 transform 1 0 -5904 0 1 36
 box -36 -108 180 684
-use sky130_efx_lvdig__filler4__0  sky130_efx_lvdig__filler4_1
+use sky130_efx_lvdig__filler4  sky130_efx_lvdig__filler4_1
 timestamp 1794266170
 transform 1 0 -6048 0 1 36
 box -36 -108 180 684

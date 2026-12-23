@@ -332,11 +332,11 @@ spiceprefix=X
 }
 C {lab_pin.sym} 570 -360 0 0 {name=p6 sig_type=std_logic lab=rsc_b[0]}
 C {lab_pin.sym} 570 -220 0 0 {name=p19 sig_type=std_logic lab=rsc_b[1]}
-C {sky130_fd_pr/cap_mim_m3_1.sym} 330 -900 0 1 {name=C32A[8:0] model=cap_mim_m3_1 W=13.32 L=15.48 MF=1 spiceprefix=X}
-C {sky130_fd_pr/cap_mim_m3_2.sym} 330 -1000 2 0 {name=C42A[8:0] model=cap_mim_m3_2 W=13.32 L=15.48 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 330 -900 0 1 {name=C32A[8:0] model=cap_mim_m3_1 W=13.32 L=13.32 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_2.sym} 330 -1000 2 0 {name=C42A[8:0] model=cap_mim_m3_2 W=13.32 L=13.32 MF=1 spiceprefix=X}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 350 -790 0 1 {name=MPC2A[8:0]
 W=28.8
-L=5.58
+L=6.48
 body=vdd
 nf=2
 mult=1
@@ -349,11 +349,11 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/cap_mim_m3_1.sym} 510 -900 0 1 {name=C32B[8:0] model=cap_mim_m3_1 W=13.32 L=15.48 MF=1 spiceprefix=X}
-C {sky130_fd_pr/cap_mim_m3_2.sym} 510 -1000 2 0 {name=C42B[8:0] model=cap_mim_m3_2 W=13.32 L=15.48 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 510 -900 0 1 {name=C32B[8:0] model=cap_mim_m3_1 W=13.32 L=13.32 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_2.sym} 510 -1000 2 0 {name=C42B[8:0] model=cap_mim_m3_2 W=13.32 L=13.32 MF=1 spiceprefix=X}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 530 -790 0 1 {name=MPC2B[8:0]
 W=28.8
-L=5.58
+L=6.48
 body=vdd
 nf=2
 mult=1
@@ -366,11 +366,11 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/cap_mim_m3_1.sym} 730 -900 0 1 {name=C31A model=cap_mim_m3_1 W=13.32 L=15.48 MF=1 spiceprefix=X}
-C {sky130_fd_pr/cap_mim_m3_2.sym} 730 -1000 2 0 {name=C41A model=cap_mim_m3_2 W=13.32 L=15.48 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 730 -900 0 1 {name=C31A model=cap_mim_m3_1 W=13.32 L=13.32 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_2.sym} 730 -1000 2 0 {name=C41A model=cap_mim_m3_2 W=13.32 L=13.32 MF=1 spiceprefix=X}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 750 -790 0 1 {name=MPC1A
 W=28.8
-L=5.58
+L=6.48
 body=vdd
 nf=2
 mult=1
@@ -383,11 +383,11 @@ sa=0 sb=0 sd=0
 model=pfet_01v8_lvt
 spiceprefix=X
 }
-C {sky130_fd_pr/cap_mim_m3_1.sym} 910 -900 0 1 {name=C31B model=cap_mim_m3_1 W=13.32 L=15.48 MF=1 spiceprefix=X}
-C {sky130_fd_pr/cap_mim_m3_2.sym} 910 -1000 2 0 {name=C41B model=cap_mim_m3_2 W=13.32 L=15.48 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_1.sym} 910 -900 0 1 {name=C31B model=cap_mim_m3_1 W=13.32 L=13.32 MF=1 spiceprefix=X}
+C {sky130_fd_pr/cap_mim_m3_2.sym} 910 -1000 2 0 {name=C41B model=cap_mim_m3_2 W=13.32 L=13.32 MF=1 spiceprefix=X}
 C {sky130_fd_pr/pfet3_01v8_lvt.sym} 930 -790 0 1 {name=MPC1B
 W=28.8
-L=5.58
+L=6.48
 body=vdd
 nf=2
 mult=1

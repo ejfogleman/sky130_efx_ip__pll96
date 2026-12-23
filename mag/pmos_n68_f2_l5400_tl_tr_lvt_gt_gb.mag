@@ -1,0 +1,103 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1797990867
+<< nwell >>
+rect -216 -36 2520 2484
+<< pmoslvt >>
+rect 36 0 1116 2448
+rect 1188 0 2268 2448
+<< pdiff >>
+rect -36 2412 36 2448
+rect -36 36 -17 2412
+rect 17 36 36 2412
+rect -36 0 36 36
+rect 1116 2412 1188 2448
+rect 1116 36 1135 2412
+rect 1169 36 1188 2412
+rect 1116 0 1188 36
+rect 2268 2412 2340 2448
+rect 2268 36 2287 2412
+rect 2321 36 2340 2412
+rect 2268 0 2340 36
+<< pdiffc >>
+rect -17 36 17 2412
+rect 1135 36 1169 2412
+rect 2287 36 2321 2412
+<< nsubdiff >>
+rect -180 2412 -108 2448
+rect -180 36 -161 2412
+rect -127 36 -108 2412
+rect -180 0 -108 36
+rect 2412 2412 2484 2448
+rect 2412 36 2431 2412
+rect 2465 36 2484 2412
+rect 2412 0 2484 36
+<< nsubdiffcont >>
+rect -161 36 -127 2412
+rect 2431 36 2465 2412
+<< poly >>
+rect 36 2537 2268 2556
+rect 36 2503 55 2537
+rect 2249 2503 2268 2537
+rect 36 2484 2268 2503
+rect 36 2448 1116 2484
+rect 1188 2448 2268 2484
+rect 36 -36 1116 0
+rect 1188 -36 2268 0
+rect 36 -55 2268 -36
+rect 36 -89 55 -55
+rect 2249 -89 2268 -55
+rect 36 -108 2268 -89
+<< polycont >>
+rect 55 2503 2249 2537
+rect 55 -89 2249 -55
+<< locali >>
+rect 36 2537 2268 2556
+rect 36 2503 55 2537
+rect 2249 2503 2268 2537
+rect 36 2484 2268 2503
+rect -180 2412 -108 2448
+rect -180 36 -161 2412
+rect -127 36 -108 2412
+rect -180 0 -108 36
+rect -36 2412 36 2448
+rect -36 36 -17 2412
+rect 17 36 36 2412
+rect -36 0 36 36
+rect 1116 2412 1188 2448
+rect 1116 36 1135 2412
+rect 1169 36 1188 2412
+rect 1116 0 1188 36
+rect 2268 2412 2340 2448
+rect 2268 36 2287 2412
+rect 2321 36 2340 2412
+rect 2268 0 2340 36
+rect 2412 2412 2484 2448
+rect 2412 36 2431 2412
+rect 2465 36 2484 2412
+rect 2412 0 2484 36
+rect 36 -55 2268 -36
+rect 36 -89 55 -55
+rect 2249 -89 2268 -55
+rect 36 -108 2268 -89
+<< labels >>
+rlabel locali 0 18 0 18 0 S0
+port 1 nsew
+rlabel locali 1152 18 1152 18 0 D0
+port 2 nsew
+rlabel locali 2304 18 2304 18 0 S1
+port 3 nsew
+rlabel locali 1152 2493 1152 2493 0 G
+port 4 nsew
+rlabel locali 1152 -45 1152 -45 0 G
+port 4 nsew
+rlabel locali -144 18 -144 18 0 B
+port 5 nsew
+rlabel locali 2448 18 2448 18 0 B
+port 5 nsew
+<< properties >>
+string gencell pmos
+string library efx
+string parameters n 68 fingers 2 length 5.4 butted 0 ltap 1 rtap 1 vt lvt tgate 1 bgate 1
+<< end >>

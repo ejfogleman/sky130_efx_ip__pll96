@@ -20,8 +20,6 @@ tst[2],tst[1],tst[0]
 0,0,0 ==> NORMAL MODE} 1450 -820 0 0 0.4 0.4 {}
 N 190 -280 240 -280 {lab=x4}
 N 500 -850 500 -790 {lab=vdd_vco}
-N 500 -690 500 -670 {
-lab=rd3m[4:0]}
 N 1430 -380 1430 -280 {
 lab=vdd}
 N 1050 -540 1050 -520 {
@@ -94,16 +92,11 @@ N 1390 -710 1390 -570 {lab=vdd_vco}
 N 910 -710 1390 -710 {lab=vdd_vco}
 N 1390 -850 1390 -710 {lab=vdd_vco}
 N 1070 -570 1390 -570 {lab=vdd_vco}
-N 230 -790 230 -740 {lab=vdd_vco}
-N 380 -710 500 -710 {lab=rd1m[4:0]}
-N 500 -770 620 -770 {lab=rd2m[4:0]}
-N 500 -690 620 -690 {lab=rd3m[4:0]}
-N 620 -710 620 -690 {lab=rd3m[4:0]}
-N 230 -740 230 -710 {lab=vdd_vco}
-N 230 -710 260 -710 {lab=vdd_vco}
-N 230 -740 600 -740 {lab=vdd_vco}
+N 230 -740 230 -350 {lab=vdd_vco}
+N 380 -770 500 -770 {lab=rd1m[4:0]}
+N 230 -770 260 -770 {lab=vdd_vco}
 N 230 -790 500 -790 {lab=vdd_vco}
-N 260 -770 380 -770 {lab=rd0m[4:0]}
+N 260 -710 380 -710 {lab=rd0m[4:0]}
 N 170 -850 500 -850 {lab=vdd_vco}
 N 170 -640 1370 -640 {lab=vc}
 N 730 -770 730 -760 {lab=#net3}
@@ -182,9 +175,12 @@ N 190 -220 360 -220 {lab=x4}
 N 360 -100 1080 -100 {lab=x4}
 N 1080 -220 1080 -100 {lab=x4}
 N 1080 -220 1110 -220 {lab=x4}
-N 230 -710 230 -350 {lab=vdd_vco}
 N 500 -610 500 -370 {lab=vhi}
 N 1470 -440 1470 -140 {lab=gnd_vco}
+N 230 -790 230 -770 {lab=vdd_vco}
+N 500 -710 500 -670 {lab=rd2m[4:0]}
+N 230 -740 480 -740 {lab=vdd_vco}
+N 230 -770 230 -740 {lab=vdd_vco}
 C {title_efx.sym} 210 -40 0 0 {name=l1 author="ejfogleman"}
 C {lab_wire.sym} 520 -370 0 1 {name=p2 sig_type=std_logic lab=vhi}
 C {efx_pll96_vco_ls4.sym} 1260 -250 0 0 {name=xls}
@@ -356,20 +352,14 @@ L=6.84
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
-C {sky130_fd_pr/res_high_po_0p69.sym} 620 -740 0 0 {name=RD3[4:0]
-L=6.84
-model=res_high_po_0p69
-spiceprefix=X
-mult=1}
-C {lab_wire.sym} 590 -770 0 0 {name=p29 sig_type=std_logic lab=rd2m[4:0]}
-C {lab_wire.sym} 590 -690 0 0 {name=p30 sig_type=std_logic lab=rd3m[4:0]}
-C {lab_wire.sym} 410 -710 2 0 {name=p31 sig_type=std_logic lab=rd1m[4:0]}
+C {lab_wire.sym} 500 -690 0 1 {name=p29 sig_type=std_logic lab=rd2m[4:0]}
+C {lab_wire.sym} 410 -770 0 1 {name=p31 sig_type=std_logic lab=rd1m[4:0]}
 C {sky130_fd_pr/res_high_po_0p69.sym} 260 -740 0 0 {name=RD0[4:0]
 L=6.84
 model=res_high_po_0p69
 spiceprefix=X
 mult=1}
-C {lab_wire.sym} 350 -770 0 0 {name=p36 sig_type=std_logic lab=rd0m[4:0]}
+C {lab_wire.sym} 360 -710 2 1 {name=p36 sig_type=std_logic lab=rd0m[4:0]}
 C {sky130_efx_lvdig__decap20.sym} 390 -900 0 0 {name=x5[1:0] VGND=gnd_vco VNB=gnd_vco VPB=vdd_vco VPWR=vdd_vco }
 C {efx_pll96_vco_inv8.sym} 280 -280 0 0 {name=x0}
 C {lab_wire.sym} 340 -280 0 1 {name=p3 sig_type=std_logic lab=x0}
@@ -383,3 +373,178 @@ C {efx_pll96_vco_inv8.sym} 600 -280 0 0 {name=x1}
 C {efx_pll96_vco_inv8.sym} 920 -280 0 0 {name=x2}
 C {efx_pll96_vco_inv8.sym} 760 -220 0 1 {name=x3}
 C {efx_pll96_vco_inv8.sym} 440 -220 0 1 {name=x4}
+C {lab_pin.sym} 1050 -540 0 0 {name=ptap1 sig_type=std_logic lab=rtap1}
+C {lab_pin.sym} 1050 -770 0 0 {name=ptap2 sig_type=std_logic lab=rtap2}
+C {lab_pin.sym} 730 -760 0 0 {name=ptap3 sig_type=std_logic lab=rtap3}
+C {lab_pin.sym} 1050 -680 0 0 {name=ptap4 sig_type=std_logic lab=rtap4}
+C {lab_pin.sym} 1210 -740 0 0 {name=ptap5 sig_type=std_logic lab=rtap5}
+C {lab_pin.sym} 1210 -540 0 0 {name=ptap6 sig_type=std_logic lab=rtap6}
+C {lab_pin.sym} 1050 -600 0 0 {name=ptap7 sig_type=std_logic lab=rtap7}
+T {Layout parasitic C (simulation only, ignored by LVS)} 1620 -1040 0 0 0.3 0.3 {}
+C {code.sym} 1700 -1000 0 0 {name=pcap
+only_toplevel=false
+lvs_ignore=open
+value="
+* wiring C extracted from the efx_pll96_vco layout (3-resistor version)
+CP1 en gnd_vco 0.321f
+CP2 en vdd_vco 0.138f
+CP3 en_bb gnd_vco 0.839f
+CP4 en_bb rtap1 0.061f
+CP5 en_bb rtap3 0.287f
+CP6 en_bb tst_b[0] 0.473f
+CP7 en_bb tst_bb[0] 0.086f
+CP8 en_bb vc 0.078f
+CP9 en_bb vdd_vco 0.823f
+CP10 rtap1 gnd_vco 1.116f
+CP11 rtap1 rtap6 0.292f
+CP12 rtap1 tst_b[0] 0.126f
+CP13 rtap1 tst_b[2] 0.421f
+CP14 rtap1 vdd_vco 0.220f
+CP15 rtap2 gnd_vco 0.225f
+CP16 rtap2 rtap3 0.567f
+CP17 rtap2 rtap5 0.276f
+CP18 rtap2 tst_b[2] 0.099f
+CP19 rtap2 vdd_vco 0.513f
+CP20 rtap2 vhi 0.051f
+CP21 rtap3 gnd_vco 0.275f
+CP22 rtap3 rtap4 0.272f
+CP23 rtap3 vc 0.729f
+CP24 rtap3 vdd_vco 1.597f
+CP25 rtap3 vhi 0.288f
+CP26 rtap4 gnd_vco 0.163f
+CP27 rtap4 vc 0.323f
+CP28 rtap4 vdd_vco 0.121f
+CP29 rtap5 gnd_vco 0.184f
+CP30 rtap5 rtap6 0.222f
+CP31 rtap5 vdd_vco 0.102f
+CP32 rtap6 gnd_vco 0.211f
+CP33 rtap6 vdd_vco 0.085f
+CP34 rtap7 gnd_vco 0.237f
+CP35 rtap7 vc 0.276f
+CP36 rtap7 vdd_vco 0.201f
+CP37 outn gnd_vco 0.443f
+CP38 outn vdd 0.470f
+CP39 outn x2 0.062f
+CP40 outp gnd_vco 0.574f
+CP41 outp vdd 0.460f
+CP42 rd0m[0] gnd_vco 0.389f
+CP43 rd0m[0] rd2m[0] 0.323f
+CP44 rd0m[0] vdd_vco 0.291f
+CP45 rd0m[1] gnd_vco 0.387f
+CP46 rd0m[1] rd2m[1] 0.323f
+CP47 rd0m[1] vdd_vco 0.296f
+CP48 rd0m[2] gnd_vco 0.387f
+CP49 rd0m[2] rd2m[2] 0.323f
+CP50 rd0m[2] vdd_vco 0.296f
+CP51 rd0m[3] gnd_vco 0.387f
+CP52 rd0m[3] rd2m[3] 0.323f
+CP53 rd0m[3] vdd_vco 0.296f
+CP54 rd0m[4] gnd_vco 0.387f
+CP55 rd0m[4] rd2m[4] 0.323f
+CP56 rd0m[4] vdd_vco 0.296f
+CP57 rd1m[0] gnd_vco 0.262f
+CP58 rd1m[0] rd2m[0] 0.112f
+CP59 rd1m[0] vc 0.141f
+CP60 rd1m[0] vdd_vco 0.541f
+CP61 rd1m[1] gnd_vco 0.262f
+CP62 rd1m[1] rd2m[1] 0.112f
+CP63 rd1m[1] vc 0.141f
+CP64 rd1m[1] vdd_vco 0.541f
+CP65 rd1m[2] gnd_vco 0.262f
+CP66 rd1m[2] rd2m[2] 0.112f
+CP67 rd1m[2] vc 0.141f
+CP68 rd1m[2] vdd_vco 0.541f
+CP69 rd1m[3] gnd_vco 0.262f
+CP70 rd1m[3] rd2m[3] 0.112f
+CP71 rd1m[3] vc 0.141f
+CP72 rd1m[3] vdd_vco 0.541f
+CP73 rd1m[4] gnd_vco 0.263f
+CP74 rd1m[4] rd2m[4] 0.112f
+CP75 rd1m[4] vc 0.141f
+CP76 rd1m[4] vdd_vco 0.541f
+CP77 rd2m[0] gnd_vco 0.600f
+CP78 rd2m[0] vc 6.464f
+CP79 rd2m[0] vdd_vco 6.581f
+CP80 rd2m[0] vhi 2.283f
+CP81 rd2m[1] gnd_vco 0.548f
+CP82 rd2m[1] vc 6.469f
+CP83 rd2m[1] vdd_vco 6.583f
+CP84 rd2m[1] vhi 2.333f
+CP85 rd2m[2] gnd_vco 0.541f
+CP86 rd2m[2] vc 6.464f
+CP87 rd2m[2] vdd_vco 6.575f
+CP88 rd2m[2] vhi 2.393f
+CP89 rd2m[3] gnd_vco 0.540f
+CP90 rd2m[3] vc 6.464f
+CP91 rd2m[3] vdd_vco 6.569f
+CP92 rd2m[3] vhi 2.400f
+CP93 rd2m[4] gnd_vco 0.567f
+CP94 rd2m[4] vc 6.464f
+CP95 rd2m[4] vdd_vco 6.579f
+CP96 rd2m[4] vhi 2.371f
+CP97 tst[0] gnd_vco 0.278f
+CP98 tst[0] tst_b[0] 0.143f
+CP99 tst[0] tst_bb[0] 0.093f
+CP100 tst[0] vdd_vco 0.147f
+CP101 tst[1] gnd_vco 0.202f
+CP102 tst[1] tst_b[1] 0.063f
+CP103 tst[1] vdd_vco 0.130f
+CP104 tst[2] gnd_vco 0.203f
+CP105 tst[2] tst_b[2] 0.075f
+CP106 tst[2] vdd_vco 0.135f
+CP107 tst_b[0] gnd_vco 0.724f
+CP108 tst_b[0] tst_b[2] 0.104f
+CP109 tst_b[0] tst_bb[0] 0.419f
+CP110 tst_b[0] tst_bb[1] 0.057f
+CP111 tst_b[0] vdd_vco 0.903f
+CP112 tst_b[1] gnd_vco 0.400f
+CP113 tst_b[1] tst_bb[1] 0.122f
+CP114 tst_b[1] vdd_vco 0.341f
+CP115 tst_b[2] gnd_vco 0.855f
+CP116 tst_b[2] tst_bb[1] 0.084f
+CP117 tst_b[2] tst_bb[2] 0.062f
+CP118 tst_b[2] vdd_vco 1.657f
+CP119 tst_bb[0] gnd_vco 1.093f
+CP120 tst_bb[0] tst_bb[1] 0.239f
+CP121 tst_bb[0] vdd_vco 0.592f
+CP122 tst_bb[1] gnd_vco 0.628f
+CP123 tst_bb[1] vdd_vco 1.089f
+CP124 tst_bb[2] gnd_vco 0.181f
+CP125 tst_bb[2] vdd_vco 0.236f
+CP126 vc gnd_vco 3.786f
+CP127 vc vdd_vco 27.869f
+CP128 vc vhi 36.608f
+CP129 vdd gnd_vco 41.145f
+CP130 vdd vdd_vco 0.067f
+CP131 vdd x1 0.286f
+CP132 vdd x2 0.747f
+CP133 vdd x3 0.250f
+CP134 vdd x4 0.292f
+CP135 vdd_vco gnd_vco 202.980f
+CP136 vdd_vco vhi 13.654f
+CP137 vdd_vco x0 1.436f
+CP138 vdd_vco x1 1.420f
+CP139 vdd_vco x2 1.471f
+CP140 vdd_vco x3 1.507f
+CP141 vdd_vco x4 1.528f
+CP142 vhi gnd_vco 3.702f
+CP143 vhi x0 3.451f
+CP144 vhi x1 3.475f
+CP145 vhi x2 3.619f
+CP146 vhi x3 3.780f
+CP147 vhi x4 3.628f
+CP148 x0 gnd_vco 5.225f
+CP149 x0 x1 3.122f
+CP150 x0 x2 0.093f
+CP151 x0 x3 1.176f
+CP152 x0 x4 3.687f
+CP153 x1 gnd_vco 7.919f
+CP154 x1 x2 3.993f
+CP155 x1 x3 0.794f
+CP156 x2 gnd_vco 10.342f
+CP157 x2 x3 3.251f
+CP158 x2 x4 0.124f
+CP159 x3 gnd_vco 6.972f
+CP160 x3 x4 3.374f
+CP161 x4 gnd_vco 7.619f
+"}

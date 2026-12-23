@@ -1,18 +1,20 @@
 magic
 tech sky130A
-timestamp 1795839347
-use mimcap2_w72_l80  mimcap2_w72_l80_0
-timestamp 1794679347
-transform 1 0 648 0 1 -36
-box -666 0 666 1476
-use mimcap_w72_l80  mimcap_w72_l80_0
-timestamp 1794678262
-transform 1 0 648 0 1 -36
-box -666 0 666 1476
-use pmos_n74_f2_l5400_bt_tl_tr_lvt  pmos_n74_f2_l5400_bt_tl_tr_lvt_0
-timestamp 1795839347
+timestamp 1797994704
+<< nwell >>
+rect -36 -36 1548 1548
+use mimcap2_w74_l74  mimcap2_0
+timestamp 1797994511
+transform 1 0 756 0 1 72
+box -684 0 684 1368
+use mimcap_w74_l74  mimcap_0
+timestamp 1797994511
+transform 1 0 756 0 1 72
+box -684 0 684 1368
+use pmos_n80_f2_l6480_tl_tr_lvt_gt_gb  pmos_0
+timestamp 1797994511
 transform 1 0 72 0 1 36
-box -72 -18 1224 1350
+box -108 -54 1476 1494
 << properties >>
-string FIXED_BBOX -18 -36 1314 1440
+string FIXED_BBOX 0 0 1512 1512
 << end >>

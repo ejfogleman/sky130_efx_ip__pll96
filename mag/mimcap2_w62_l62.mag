@@ -1,0 +1,29 @@
+magic
+tech sky130A
+timestamp 1797990908
+<< checkpaint >>
+rect -1206 -630 1206 1782
+<< metal4 >>
+rect -576 0 576 1152
+<< mimcap2 >>
+rect -558 1104 558 1134
+rect -558 48 -528 1104
+rect 528 48 558 1104
+rect -558 18 558 48
+<< mimcap2contact >>
+rect -528 48 528 1104
+<< metal5 >>
+rect -540 1104 540 1116
+rect -540 48 -528 1104
+rect 528 48 540 1104
+rect -540 36 540 48
+<< labels >>
+rlabel metal4 0 9 0 9 0 C2
+port 1 nsew
+rlabel metal5 0 1107 0 1107 0 C1
+port 2 nsew
+<< properties >>
+string gencell mimcap2
+string library efx
+string parameters nw 62 nl 62
+<< end >>
